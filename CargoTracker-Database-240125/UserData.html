@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CargoTracker - User Data Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            margin: 0;
+            animation: backgroundShift 10s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+            50% { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        }
+
+        .container {
+            width: 100%;
+            margin: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        th:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: scale(1.02);
+        }
+
+        td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        tr {
+            transition: all 0.3s ease;
+        }
+
+        tr:hover {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        tr:hover td {
+            color: #333;
+            font-weight: 500;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        tr:nth-child(even):hover {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e8ff 100%);
+        }
+
+        .status-active {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+
+        .access-yes {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
+        }
+
+        .access-no {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 6px rgba(244, 67, 54, 0.3);
+        }
+
+        .user-type {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 12px 8px;
+                font-size: 0.85rem;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚢 CargoTracker</h1>
+            <p>User Management Dashboard</p>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Admin Access</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">7</div>
+                <div class="stat-label">Port Access</div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>👤 User ID</th>
+                        <th>📝 Name</th>
+                        <th>📧 Email</th>
+                        <th>🔐 Password</th>
+                        <th>✅ Status</th>
+                        <th>👥 User Type</th>
+                        <th>📱 Phone</th>
+                        <th>🚢 Arrival Access</th>
+                        <th>📦 Allocation Access</th>
+                        <th>⚙️ Masters Access</th>
+                        <th>👥 Users Access</th>
+                        <th>🏭 Arrival Port</th>
+                        <th>📤 Unloading Port</th>
+                        <th>📦 Stuffing Port</th>
+</tr>
+                </thead>
+                <tbody>
+
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td><strong>mangesh</strong></td>
+                        <td>mangesh.gosavi@thinkinno.com</td>
+                        <td>147258</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9956525452</td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+</tr>
+
+<tr>
+                        <td><strong>3</strong></td>
+                        <td><strong>oddy</strong></td>
+                        <td>oddy@gmail.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9985458562</td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+</tr>
+
+<tr>
+                        <td><strong>9</strong></td>
+                        <td><strong>Sunil Nair</strong></td>
+                        <td>sunill@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9930552871</td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+</tr>
+
+<tr>
+                        <td><strong>14</strong></td>
+                        <td><strong>Shiva</strong></td>
+                        <td>shiva@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9985258525</td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+</tr>
+
+<tr>
+                        <td><strong>17</strong></td>
+                        <td><strong>Koteshwar Rao</strong></td>
+                        <td>rao@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9866613489</td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+</tr>
+
+<tr>
+                        <td><strong>18</strong></td>
+                        <td><strong>Prem Kumar</strong></td>
+                        <td>prem@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9396366987</td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+</tr>
+
+<tr>
+                        <td><strong>19</strong></td>
+                        <td><strong>Arrival</strong></td>
+                        <td>arrival@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9705694345</td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+</tr>
+
+<tr>
+                        <td><strong>20</strong></td>
+                        <td><strong>Unloading</strong></td>
+                        <td>unloading@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9999999999</td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-no">No</span></td>
+</tr>
+
+<tr>
+                        <td><strong>21</strong></td>
+                        <td><strong>Stuffing</strong></td>
+                        <td>stuffing@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 9999999998</td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+</tr>
+
+<tr>
+                        <td><strong>22</strong></td>
+                        <td><strong>allocation</strong></td>
+                        <td>allocation@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 1234567899</td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+</tr>
+
+<tr>
+                        <td><strong>23</strong></td>
+                        <td><strong>Admin</strong></td>
+                        <td>admin@sss.com</td>
+                        <td>123456</td>
+                        <td><span class="status-active">Active</span></td>
+                        <td><span class="user-type">User</span></td>
+                        <td>+91 1122334455</td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-yes">Yes</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+                        <td><span class="access-no">No</span></td>
+</tr>
+                </tbody>
+</table>
+        </div>
+    </div>
+</body>
+</html>

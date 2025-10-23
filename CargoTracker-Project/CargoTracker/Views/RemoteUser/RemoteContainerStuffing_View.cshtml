@@ -1,0 +1,87 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Stuffing";
+    Layout = "~/Views/Shared/_RemoteMasterLayout.cshtml";
+}
+
+<section id="title-section">
+    <div class="right-buttons">
+        <button class="default-icon btn-primary" title="Create Container Stuffing" onclick="window.location = '/RemoteUser/RemoteContainerStuffing_Create'"> <i class="fa fa-plus-circle"></i> Add</button>
+        @*<button class="btn-primary default-icon" id="btnExport" title="Export to Excel" onclick="exportExcel();"> <i class="far fa-file-excel"></i> Export to Excel</button>*@
+    </div>
+</section>
+
+<section id="main-section">
+    <div class="container-fluid">
+        <div class="table-responsive">
+            <table id="myTable" class="table table-striped table-bordered table-hover shipper-table text-left">
+                <thead>
+                    <tr>
+                        <th class="text-left">Shipper</th>
+                        <th class="text-center">Brand</th>
+                        <th class="text-center">Invoice</th>
+                        <th class="text-center">Container No.</th>
+                        <th class="text-center">Liner Seal</th>
+                        <th class="text-center">Custom Seal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody class="upper">
+                   
+                        @{
+                            if (ViewBag.RemoteContainerStuffingList != null)
+                            {
+                                foreach (var item in ViewBag.RemoteContainerStuffingList)
+                                {
+
+                                <tr>
+                                    <td class="text-left">@item.ShipperName</td>
+                                    <td class="text-center">@item.BrandName</td>
+                                    <td class="text-center">@item.ShipperInvoiceNo</td>
+                                    <td class="text-center">@item.ContainerNumber</td>
+                                    <td class="text-center">@item.LinerSeal</td>
+                                    <td class="text-center">@item.CustomSeal</td>
+
+                                    <td><a href="/RemoteUser/RemoteContainerStuffing_Create?id=@item.ContainerStuffingId"><i class="fa fa-edit"></i></a></td>
+                                </tr>
+                                }
+                            }
+                        }
+                      
+                    
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <!--/row-->
+
+</section>
+
+<script type="text/javascript">
+$(function() {
+    $(".chzn-select").chosen({
+    width: "100%"
+  });
+});
+</script>
+<script>
+         $(document).ready(function() {
+            var table = $('#myTable').DataTable({
+               /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+                "scrollY": '58vh',
+                "scrollX": true,
+               'select': {
+                  'style': 'multi'
+               },
+               'order': false,
+         	  "bPaginate": true,
+             "bLengthChange": false,
+             "bFilter": true,
+             "bInfo": true,
+             "bAutoWidth": false
+            });
+         });
+</script> 

@@ -1,0 +1,130 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Dashboard";
+    Layout = "~/Views/Shared/_RemoteMasterLayout.cshtml";
+}
+@using DataAccessLayer.Tables
+<section id="main-section">
+@{
+    Users userMaster = ((Users)Session["UserInfo"]);
+    <div class="container-fluid">
+
+        <div class="row mobile-menu">
+            @*cargo_arrival*@
+            @if (userMaster.CargoArrivalPort == 1)
+            {
+                <div class="col-6  ">
+                    <div class="dark-blue  ">
+                        <a href="/RemoteUser/RemoteCargoArrival_Create" class="">
+                            <div class=" var_nav">
+                                <img src="~/Contents/images/truck-arrival.png" width="80px">
+                                <div class="link_title">
+                                    <span>Add Cargo Arrival/Unloading</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-6 ">
+                    <div class=" dark-blue ">
+                        <a href="/RemoteUser/RemoteCargoArrival_View">
+                            <div class=" var_nav">
+                                <img src="~/Contents/images/truck-arrival.png" width="80px">
+
+                                <div class="link_title">
+
+                                    <span>View Cargo Arrival/Unloading</span>
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            }
+
+
+            @*cargo_arrival end*@
+
+
+            @*cargo_unloading*@
+            @if (userMaster.CargoUnloadingPort == 1)
+            {
+                <div class="col-6 ">
+                    <div class="blue2 ">
+                        <a href="/RemoteUser/RemoteCargoUnloading_Create">
+                            <div class=" var_nav">
+                                <img src="~/Contents/images/truck-unloading.png" width="100px">
+                                <div class="link_title">
+
+                                    <span>Add Cargo Unloading</span>
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-6 ">
+                    <div class=" blue2">
+                        <a href="/RemoteUser/RemoteCargoUnloading_View">
+                            <div class="var_nav">
+                                <img src="~/Contents/images/truck-unloading.png" width="100px">
+                                <div class="link_title">
+
+                                    <span>View Cargo Unloading</span>
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            }
+
+
+            @*cargo_unloading end*@
+
+            @*cargo_Stuff*@
+
+            @if (userMaster.ContainerStuffingPort == 1)
+            {
+                <div class="col-6 ">
+                    <div class=" light-blue mb-2">
+                        <a href="/RemoteUser/RemoteContainerStuffing_Create">
+                            <div class=" var_nav">
+                                <img src="~/Contents/images/stuffing.png" width="80px">
+                                <div class="link_title">
+
+                                    <span>Add Container Stuffing</span>
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 ">
+                    <div class=" light-blue ">
+                        <a href="/RemoteUser/RemoteContainerStuffing_View">
+                            <div class=" var_nav">
+                                <img src="~/Contents/images/stuffing.png" width="80px">
+                                <div class="link_title">
+
+                                    <span>View Container Stuffing</span>
+                                </div>
+
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            }
+
+
+            @*cargo_stuff end*@
+        </div>
+
+
+    </div>
+    }
+    <!--/row-->
+
+</section>
+<script type="text/javascript" src="~/Contents/Script/AngularController/Dashboard/ShipperWiseDetails.js"></script>

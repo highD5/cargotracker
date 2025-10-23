@@ -1,0 +1,652 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit http://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>C:\Users\Viswanath\Desktop\PUBLISH All\CargoTracker_Test_Publish_07-05-2021</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>02/22/2013 08:43:40</publishTime>
+    </File>
+    <File Include="bin/CargoTracker.dll">
+      <publishTime>05/07/2021 18:48:54</publishTime>
+    </File>
+    <File Include="bin/CommonUtility.dll">
+      <publishTime>05/05/2021 15:34:45</publishTime>
+    </File>
+    <File Include="bin/DataAccessLayer.dll">
+      <publishTime>05/05/2021 15:34:47</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>06/15/2015 02:06:24</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>04/23/2012 15:23:58</publishTime>
+    </File>
+    <File Include="bin/MySql.Data.dll">
+      <publishTime>06/17/2016 18:28:04</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>08/03/2014 20:33:56</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>06/18/2015 20:19:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>06/18/2015 20:19:46</publishTime>
+    </File>
+    <File Include="bin/System.Net.Http.Formatting.dll">
+      <publishTime>01/28/2015 04:02:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Cors.dll">
+      <publishTime>01/28/2015 04:01:46</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>01/28/2015 04:04:30</publishTime>
+    </File>
+    <File Include="bin/System.Web.Http.Cors.dll">
+      <publishTime>01/28/2015 04:03:04</publishTime>
+    </File>
+    <File Include="bin/System.Web.Http.dll">
+      <publishTime>01/28/2015 04:02:54</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>01/28/2015 04:02:18</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>02/11/2014 15:26:04</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>01/28/2015 04:02:32</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>01/28/2015 04:04:30</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>01/28/2015 04:04:30</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>01/28/2015 04:04:30</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>09/10/2013 17:28:38</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>09/22/2020 10:56:49</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>09/22/2020 10:56:49</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="Contents/Files/pageAcessXml.xml">
+      <publishTime>11/04/2020 14:04:17</publishTime>
+    </File>
+    <File Include="Contents/images/add-contact.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/avatar.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/blank_img.jpg">
+      <publishTime>05/06/2021 17:41:12</publishTime>
+    </File>
+    <File Include="Contents/images/call.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/cargo-tracker-logo.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/cargo-unloading-bg.jpg">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/chosen-sprite.png">
+      <publishTime>09/16/2020 15:02:33</publishTime>
+    </File>
+    <File Include="Contents/images/connecting.jpeg">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/container-icon.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/down.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/email.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/facebook.jpg">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/facebook.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/fumigation.png">
+      <publishTime>05/07/2021 18:17:49</publishTime>
+    </File>
+    <File Include="Contents/images/graph-temp.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/graph-temp2.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/image2.jpg">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/instagram.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/invoice.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/leads-funnel.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/lead_victor_logo.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/liner-seal.png">
+      <publishTime>05/04/2021 11:25:50</publishTime>
+    </File>
+    <File Include="Contents/images/linkedin.png">
+      <publishTime>09/22/2020 11:36:19</publishTime>
+    </File>
+    <File Include="Contents/images/loader.gif">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/loader1.gif">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/logo-image.jpg">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/logo-placeholder.jpg">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/Logo-Placeholder.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/logo2.jpg">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/pending-icon.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/profile-pic.jpg">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/qrcode.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/rms_avatar.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/shrowdhisri-logo.jpg">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/skype.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/status_loading.gif">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/status_loading1.gif">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/stuffing.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/text.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/thinkinno-by-logo.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/thinkinno-logo.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/thinkinno-signature-logo.gif">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/Thumbs.db">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/truck-arrival.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/truck-icon.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/truck-unloading.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/twitter.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/user-avatar.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/vcf.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/vehicle.jpg">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/website.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/weight.jpg">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/images/whatsapp.png">
+      <publishTime>09/22/2020 11:36:20</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/AdminArrival/AdminArrivalCreate.js">
+      <publishTime>11/26/2020 12:52:12</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/Allocation/AllocateCreate.js">
+      <publishTime>01/18/2021 10:39:46</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/Brand/CreateBrand.js">
+      <publishTime>10/21/2020 10:52:14</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/CustomerUpdate/CustomerUpdate.js">
+      <publishTime>11/03/2020 10:47:10</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/Dashboard/ShipperWiseDetails.js">
+      <publishTime>03/08/2021 11:11:22</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/Order/OrderCreate.js">
+      <publishTime>04/05/2021 14:33:42</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/RemoteCargoArraival/RemoteCargoArrivalCreate.js">
+      <publishTime>05/05/2021 20:21:39</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/RemoteCargoUnloading/RemoteCargoUnloadingCreate.js">
+      <publishTime>05/06/2021 17:32:22</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/RemoteContainerStuffing/RemoteContainerStuffingCreate.js">
+      <publishTime>05/06/2021 19:52:59</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/Shipper/ShipperCreate.js">
+      <publishTime>10/28/2020 15:31:47</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/Shipper/shippertags.js">
+      <publishTime>10/28/2020 12:13:18</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/Shippinlines/CreateshippingLines.js">
+      <publishTime>10/21/2020 10:52:08</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/UnloadingLocation/UnLocationCreate.js">
+      <publishTime>10/21/2020 10:52:09</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/User/CreateUser.js">
+      <publishTime>10/28/2020 10:52:16</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/variety/CreateVariety.js">
+      <publishTime>10/21/2020 10:52:09</publishTime>
+    </File>
+    <File Include="Contents/Script/AngularController/Vendor/CreateVendor.js">
+      <publishTime>10/21/2020 10:52:09</publishTime>
+    </File>
+    <File Include="Contents/Script/bootstrap-tagsinput.min.js">
+      <publishTime>11/02/2015 20:26:42</publishTime>
+    </File>
+    <File Include="Contents/Script/CommonMethods.js">
+      <publishTime>10/23/2020 16:49:02</publishTime>
+    </File>
+    <File Include="Contents/Script/CommonValidations.js">
+      <publishTime>03/08/2021 11:11:23</publishTime>
+    </File>
+    <File Include="Contents/Script/CustomAlert.js">
+      <publishTime>12/11/2019 16:15:08</publishTime>
+    </File>
+    <File Include="Contents/Script/Login/login.js">
+      <publishTime>11/18/2020 12:25:33</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/angular.js">
+      <publishTime>11/01/2019 19:09:58</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/angular.min.js">
+      <publishTime>11/01/2019 19:09:58</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/chosen.js">
+      <publishTime>09/22/2020 11:35:56</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/dataTables.checkboxes.min.js">
+      <publishTime>09/22/2020 11:35:56</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/global.js">
+      <publishTime>10/21/2020 17:20:56</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/jquery-3.3.1.min.js">
+      <publishTime>09/22/2020 14:48:16</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/jquery-ui.js">
+      <publishTime>09/22/2020 11:35:56</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/jquery.nanoscroller.js">
+      <publishTime>09/22/2020 11:35:56</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/tag-it.js">
+      <publishTime>09/22/2020 11:35:56</publishTime>
+    </File>
+    <File Include="Contents/Script/MainScript/toastr-script.js">
+      <publishTime>09/22/2020 11:35:56</publishTime>
+    </File>
+    <File Include="Contents/Script/notify.min.js">
+      <publishTime>11/01/2019 19:09:56</publishTime>
+    </File>
+    <File Include="Contents/Script/SessionManger.js">
+      <publishTime>12/05/2019 14:28:20</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/bootstrap-tagsinput.css">
+      <publishTime>11/02/2015 20:26:42</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/chosen.css">
+      <publishTime>09/24/2020 20:25:20</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/custom.css">
+      <publishTime>05/05/2021 19:21:37</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/dataTables.checkboxes.css">
+      <publishTime>09/18/2020 12:00:29</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/jquery.tagit.css">
+      <publishTime>09/18/2020 12:00:30</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/magnific-popup.css">
+      <publishTime>04/26/2021 12:21:49</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/modern-tab.css">
+      <publishTime>09/18/2020 12:00:31</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/nanoscroller.css">
+      <publishTime>09/18/2020 12:00:31</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/profile-view.css">
+      <publishTime>09/18/2020 12:00:31</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/remote.css">
+      <publishTime>11/26/2020 17:40:56</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/style.css">
+      <publishTime>11/20/2020 12:31:32</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/tagit.ui-zendesk.css">
+      <publishTime>09/18/2020 12:00:32</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/toaster.css">
+      <publishTime>09/18/2020 12:00:33</publishTime>
+    </File>
+    <File Include="Contents/Style/MainStyle/toastr-style.css">
+      <publishTime>09/18/2020 12:00:33</publishTime>
+    </File>
+    <File Include="ExportToExcel/Leads-20201013154053.csv">
+      <publishTime>10/13/2020 15:40:53</publishTime>
+    </File>
+    <File Include="ExportToExcel/Leads-20201013154417.csv">
+      <publishTime>10/13/2020 15:44:17</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>09/22/2020 10:56:49</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>09/22/2020 10:56:49</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>09/22/2020 10:56:49</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>09/22/2020 10:56:49</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>10/05/2020 16:42:23</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>09/22/2020 10:56:49</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>09/22/2020 10:56:48</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>09/22/2020 10:56:52</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>09/22/2020 10:56:51</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>09/22/2020 10:56:51</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>09/22/2020 10:57:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>09/22/2020 10:57:21</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>09/22/2020 10:57:22</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>09/22/2020 10:57:22</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>09/22/2020 10:57:20</publishTime>
+    </File>
+    <File Include="Scripts/respond.js">
+      <publishTime>09/22/2020 10:57:21</publishTime>
+    </File>
+    <File Include="Scripts/respond.min.js">
+      <publishTime>09/22/2020 10:57:21</publishTime>
+    </File>
+    <File Include="Scripts/_references.js">
+      <publishTime>10/28/2020 12:12:34</publishTime>
+    </File>
+    <File Include="Views/Allocation/Allocate_Create.cshtml">
+      <publishTime>11/27/2020 18:34:46</publishTime>
+    </File>
+    <File Include="Views/Allocation/Allocation_View.cshtml">
+      <publishTime>11/27/2020 18:34:46</publishTime>
+    </File>
+    <File Include="Views/Allocation/_searchAllocateCreate.cshtml">
+      <publishTime>11/20/2020 12:35:53</publishTime>
+    </File>
+    <File Include="Views/Allocation/_SearchAllocationView.cshtml">
+      <publishTime>11/20/2020 12:35:49</publishTime>
+    </File>
+    <File Include="Views/Arrival/Arrival_AdminCreate.cshtml">
+      <publishTime>03/08/2021 11:11:31</publishTime>
+    </File>
+    <File Include="Views/Arrival/Arrival_AdminView.cshtml">
+      <publishTime>05/03/2021 11:45:10</publishTime>
+    </File>
+    <File Include="Views/Arrival/_ArrivalDetailsByFilter.cshtml">
+      <publishTime>04/07/2021 14:51:28</publishTime>
+    </File>
+    <File Include="Views/Brands/Brands_Create.cshtml">
+      <publishTime>11/27/2020 18:34:48</publishTime>
+    </File>
+    <File Include="Views/Brands/Brands_View.cshtml">
+      <publishTime>11/20/2020 12:34:41</publishTime>
+    </File>
+    <File Include="Views/Brands/webcam.cshtml">
+      <publishTime>10/15/2020 14:18:21</publishTime>
+    </File>
+    <File Include="Views/CustomerUpdate/CustomerUpdate_View.cshtml">
+      <publishTime>11/20/2020 12:35:14</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Admin_container_status.cshtml">
+      <publishTime>05/07/2021 18:40:25</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Admin_Index.cshtml">
+      <publishTime>03/08/2021 11:11:25</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Admin_truck_details.cshtml">
+      <publishTime>05/07/2021 18:47:42</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Customer_Container_Status.cshtml">
+      <publishTime>11/20/2020 12:37:16</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Customer_Index.cshtml">
+      <publishTime>12/03/2020 11:28:24</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Customer_Truck_Status.cshtml">
+      <publishTime>11/20/2020 12:38:18</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Remote_Index.cshtml">
+      <publishTime>11/20/2020 12:38:35</publishTime>
+    </File>
+    <File Include="Views/Dashboard/_shipperwisefilterView.cshtml">
+      <publishTime>03/08/2021 11:11:25</publishTime>
+    </File>
+    <File Include="Views/Home/About.cshtml">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="Views/Home/Contact.cshtml">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="Views/Home/Login.cshtml">
+      <publishTime>11/04/2020 18:29:02</publishTime>
+    </File>
+    <File Include="Views/Home/NotAccessView.cshtml">
+      <publishTime>11/04/2020 13:18:46</publishTime>
+    </File>
+    <File Include="Views/Home/SessionOut.cshtml">
+      <publishTime>10/09/2020 15:05:38</publishTime>
+    </File>
+    <File Include="Views/Order/Order_Create.cshtml">
+      <publishTime>04/05/2021 13:13:01</publishTime>
+    </File>
+    <File Include="Views/Order/Order_View.cshtml">
+      <publishTime>03/08/2021 11:11:25</publishTime>
+    </File>
+    <File Include="Views/Order/_OrderDetailsByFilter.cshtml">
+      <publishTime>03/08/2021 11:11:25</publishTime>
+    </File>
+    <File Include="Views/RemoteUser/RemoteCargoArrival_Create.cshtml">
+      <publishTime>05/06/2021 17:55:12</publishTime>
+    </File>
+    <File Include="Views/RemoteUser/RemoteCargoArrival_View.cshtml">
+      <publishTime>03/08/2021 11:11:28</publishTime>
+    </File>
+    <File Include="Views/RemoteUser/RemoteCargoUnloading_Create.cshtml">
+      <publishTime>05/06/2021 17:42:28</publishTime>
+    </File>
+    <File Include="Views/RemoteUser/RemoteCargoUnloading_View.cshtml">
+      <publishTime>03/08/2021 11:11:28</publishTime>
+    </File>
+    <File Include="Views/RemoteUser/RemoteContainerStuffing_Create.cshtml">
+      <publishTime>05/06/2021 19:55:35</publishTime>
+    </File>
+    <File Include="Views/RemoteUser/RemoteContainerStuffing_View.cshtml">
+      <publishTime>11/27/2020 18:34:45</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="Views/Shared/_AdminMasterLayout.cshtml">
+      <publishTime>04/27/2021 13:09:15</publishTime>
+    </File>
+    <File Include="Views/Shared/_ContainerStatusDetailsByFilter.cshtml">
+      <publishTime>11/18/2020 19:22:49</publishTime>
+    </File>
+    <File Include="Views/Shared/_CustomerMasterLayout.cshtml">
+      <publishTime>11/04/2020 17:50:20</publishTime>
+    </File>
+    <File Include="Views/Shared/_Exception.cshtml">
+      <publishTime>10/13/2020 18:43:01</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="Views/Shared/_RemoteMasterLayout.cshtml">
+      <publishTime>11/03/2020 16:56:19</publishTime>
+    </File>
+    <File Include="Views/Shippers/Shippers_Create.cshtml">
+      <publishTime>01/11/2021 17:27:48</publishTime>
+    </File>
+    <File Include="Views/Shippers/Shippers_View.cshtml">
+      <publishTime>11/20/2020 12:31:41</publishTime>
+    </File>
+    <File Include="Views/ShippingLines/ShippingLines_Create.cshtml">
+      <publishTime>10/19/2020 20:17:12</publishTime>
+    </File>
+    <File Include="Views/ShippingLines/ShippingLines_View.cshtml">
+      <publishTime>11/20/2020 12:33:19</publishTime>
+    </File>
+    <File Include="Views/UnloadingLocation/UnloadingLocation_Create.cshtml">
+      <publishTime>10/19/2020 20:17:06</publishTime>
+    </File>
+    <File Include="Views/UnloadingLocation/UnloadingLocation_View.cshtml">
+      <publishTime>11/20/2020 12:33:13</publishTime>
+    </File>
+    <File Include="Views/Users/Users_View.cshtml">
+      <publishTime>11/20/2020 12:33:05</publishTime>
+    </File>
+    <File Include="Views/Varieties/Varieties_Create.cshtml">
+      <publishTime>10/19/2020 20:16:08</publishTime>
+    </File>
+    <File Include="Views/Varieties/Varieties_View.cshtml">
+      <publishTime>11/20/2020 12:32:57</publishTime>
+    </File>
+    <File Include="Views/Vendor/Vendor_Create.cshtml">
+      <publishTime>11/27/2020 18:34:47</publishTime>
+    </File>
+    <File Include="Views/Vendor/Vendor_View.cshtml">
+      <publishTime>03/08/2021 11:11:29</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>09/22/2020 10:56:40</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>05/05/2021 15:34:56</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

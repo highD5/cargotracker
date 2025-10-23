@@ -1,0 +1,900 @@
+﻿@{
+    ViewBag.Title = "Cargo Tracker - Stuffing";
+    Layout = "~/Views/Shared/_RemoteMasterLayout.cshtml";
+}
+<style>
+    .required:after {
+        content: " *";
+        color: red;
+    }
+</style>
+<section id="main-section">
+    <div class="container-fluid">
+        <form id="ContainerStuffing" cv>
+            <div class="row">
+                <div class="col-12">
+                    <div class="serviceBox form-group">
+                        <label for="label" class="control-label required">Shipper</label>
+                        <select class="form-control  chzn-select" name="shipperId" id="shipperId" cv-validations="notEmpty" cv-chosen="true" onchange="GetBrandInv()">
+                            <option value="">Select Shipper</option>
+                            @foreach (var ship in ViewBag.Shippers)
+                            {
+                                <option value="@ship.shipperId">@ship.ShipperName</option>
+
+                            }
+                            @*
+                                <option value="">Olam</option>
+                                <option value="">Olam</option>
+                                <option value="">Olam</option>*@
+                        </select>
+                    </div>
+
+                </div>
+                <div class="col-12">
+                    <div class="serviceBox form-group">
+                        <label for="label2" class="control-label required">Brand</label>
+                        <select class="form-control  chzn-select" name="BrandId" id="BrandId" cv-validations="notEmpty" cv-chosen="true" onchange="GetInvoice();">
+                            <option value="">Select Brand</option>
+                            @foreach (var Brand in ViewBag.Brands)
+                            {
+                                <option value="@Brand.BrandId">@Brand.BrandName</option>
+                            }
+                            @*
+                                <option>MAMA Africa</option>
+                                <option>Cycle</option>*@
+                        </select>
+                    </div>
+
+                </div>
+                <div class="col-12">
+                    <div class="serviceBox form-group">
+                        <label for="label2" class="control-label required">Invoice</label>
+                        <select class="form-control  chzn-select" name="orderId" id="orderId" cv-validations="notEmpty" cv-chosen="true" onchange="GetContainerNo();">
+                            <option value="">Select Invoice</option>
+                            @foreach (var Invoice in ViewBag.Shipperinvoice)
+                            {
+                                <option value="@Invoice.orderId">@Invoice.ShipperInvoiceNo</option>
+                            }
+                            @*
+                                <option>B234</option>
+                                <option>B234</option>*@
+                        </select>
+                    </div>
+
+                </div>
+                <div class="col-12">
+                    <div class="serviceBox form-group">
+                        <label for="label2" class="control-label required">Container</label>
+                        <select class="form-control  chzn-select" name="OrderContainerID" id="OrderContainerID" cv-validations="notEmpty" cv-chosen="true" onchange="GetLinearCustomSeal()">
+                            <option value="">Select Container No.</option>
+                            @foreach (var ContainerNo in ViewBag.ContainerNo)
+                            {
+                                <option value="@ContainerNo.orderContainerID">@ContainerNo.ContainerNumber</option>
+                            }
+                            @*
+                                <option>SUDU3915582</option>
+                                <option>SUDU3915582</option>*@
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="col-12">
+                    <div class="serviceBox form-group">
+                        <label for="label" class="control-label">Liner Seal </label>
+                        <input type="text" name="LinerSeal" id="LinerSeal" class="form-control floating-label_input" cv-validations="noContainSpecialCharacters" /> @*maxlength="20" onkeypress="if(this.value.length >= this.getAttribute('maxlength'))return false;"  >*@
+
+                    </div>
+                </div>
+
+
+                <div class="col-12">
+                    <div class="serviceBox form-group">
+                        <label for="label" class="control-label">Custom Seal </label>
+                        <input type="text" name="CustomSeal" id="CustomSeal" class="form-control floating-label_input" cv-validations="noContainSpecialCharacters" />@*maxlength="20" onkeypress="if(this.value.length >= this.getAttribute('maxlength'))return false;" >*@
+
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="serviceBox form-group">
+                        <label for="text" class="control-label" cv-validations="notEmpty">No. of Bags</label><br />
+                        <input type="number" name="NoBags" id="NoBags" class="form-control floating-label_input" />
+
+
+
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="col-md-12 col-sm-12 col-12">
+                    <div class="serviceBox form-group">
+                        <label for="label" class="control-label">Remarks</label>
+                        <input type="text" name="Remark" maxlength="100" id="Remark" class="form-control" cv-validations="noContainSpecialCharacters|minRange(0)"
+                               cv-errormessage='"minRange": "*Must contain 3 to 100 characters"' onKeyPress="if(this.value.length==100) return false;">
+                    </div>
+                </div>
+               
+                @*<div class="col-6">
+                    <div class="serviceBox form-group">
+                        <label for="text" class="control-label" cv-validations="notEmpty">Fumigation</label><br />
+                        
+
+                        <label for="label" class="control-label" name="lblFumType" id="lblFumType"></label>
+                    </div>
+
+                </div>*@
+                <div class="col-12">
+                    <div class="serviceBox blue ">
+                        <h3 class="title">CONTINER PHOTO</h3></lable>
+                        @if (ViewBag.IsMobile == "1")
+                        {
+                            <div id="imagewrapper1"><image id="showimage1" preload="none" autoplay="autoplay" src="~/Contents/images/blank_img.jpg" width="100%" height="auto"></image></div>
+                            <input type="file"
+                                   id="capture1"
+                                   accept="image/*"
+                                   capture
+                                   multiple
+                                   name="capture1"
+                                   style="display:none"
+                                   onchange="fileSelected1(this)" />
+
+                                <div class="col-md-12 col-12  mobileBtn" style="margin-top:10px; margin-bottom:10px;">
+                                    <label class="upload-options">
+                                        <span style="position:initial;">Upload Container</span>
+                                        <input id="getgallery1" type="file" class="image-upload" accept="image/*" />
+                                    </label>
+                                    <button type="button" class="btn btn-primary btn-lg file" value="Click Vehicle Photo" text-align:center" id="btnAttachment1" name="VehiclePhoto1" onclick="CaptureImg1()">Click Container</button>
+                                </div>
+                        }
+                        else
+                        {
+
+                            <div class="row">
+                                <div class="col-md-6 col-6"><video id="video2" playsinline autoplay></video></div>
+
+                                <div class="col-md-6 col-6">
+                                    <canvas id="canvas2" width="475" height="475"></canvas>
+                                    <div id="imagewrapper2">
+                                        <image id="showimage2" preload="none" autoplay="autoplay" src="#" width="100%" height="auto"></image>
+                                    </div>
+                                </div>
+
+                                <input type="file"
+                                       id="capture2"
+                                       accept="image/*"
+                                       capture
+                                       multiple
+                                       name="capture2"
+                                       style="display:none"
+                                       onchange="fileSelected2(this)" />
+
+
+                                <div class="col-md-12 col-12 uploadBtns" style="margin-top:10px; margin-bottom:10px;">
+                                    <button class="btn btn-primary" value="Upload Vehicle Photo" text-align:center" id="btnAttachment2" name="VehiclePhoto2" onclick="CaptureImg2()">Upload Container Photo</button>
+                                    <button class="btn btn-primary" id="btnCapture2">Click Container Photo</button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="serviceBox blue ">
+                        <h3 class="title">LINER/CUSTOM SEAL</h3></lable>
+                        @if (ViewBag.IsMobile == "1")
+                        {
+
+                            <div id="imagewrapper3"><image id="showimage3" preload="none" autoplay="autoplay" src="~/Contents/images/blank_img.jpg" width="100%" height="auto"></image></div>
+                            <input type="file"
+                                   id="capture3"
+                                   accept="image/*"
+                                   capture
+                                   multiple
+                                   name="capture3"
+                                   style="display:none"
+                                   onchange="fileSelected3(this)" />
+
+                                <div class="col-md-12 col-12  mobileBtn" style="margin-top:10px; margin-bottom:10px;">
+                                    <label class="upload-options">
+                                        <span style="position:initial;">Upload Liner/Custom</span>
+                                        <input id="getgallery3" type="file" class="image-upload" accept="image/*" />
+                                    </label>
+                                    <button type="button" class="btn btn-primary btn-lg file" value="Click Vehicle Photo" text-align:center" id="btnAttachment3" name="VehiclePhoto3" onclick="CaptureImg3()">Click Liner/Custom</button>
+                                </div>
+                        }
+                        else
+                        {
+
+                            <div class="row">
+                                <div class="col-md-6 col-6"><video id="video4" playsinline autoplay></video></div>
+
+                                <div class="col-md-6 col-6">
+                                    <canvas id="canvas4" width="475" height="475"></canvas>
+                                    <div id="imagewrapper4">
+                                        <image id="showimage4" preload="none" autoplay="autoplay" src="#" width="100%" height="auto"></image>
+                                    </div>
+                                </div>
+
+                                <input type="file"
+                                       id="capture4"
+                                       accept="image/*"
+                                       capture
+                                       multiple
+                                       name="capture4"
+                                       style="display:none"
+                                       onchange="fileSelected4(this)" />
+
+
+                                <div class="col-md-12 col-12 uploadBtns" style="margin-top:10px; margin-bottom:10px;">
+                                    <button class="btn btn-primary" value="Upload Vehicle Photo" text-align:center" id="btnAttachment4" name="VehiclePhoto4" onclick="CaptureImg4()">Upload Liner/Custom Seal</button>
+                                    <button class="btn btn-primary" id="btnCapture4">Click Liner/Custom Seal</button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="serviceBox blue ">
+                        <h3 class="title">FUMIGATION</h3></lable>
+                        @if (ViewBag.IsMobile == "1")
+                        {
+
+                            <div id="imagewrapper5"><image id="showimage5" preload="none" autoplay="autoplay" src="~/Contents/images/blank_img.jpg" width="100%" height="auto"></image></div>
+                            <input type="file"
+                                   id="capture5"
+                                   accept="image/*"
+                                   capture
+                                   multiple
+                                   name="capture5"
+                                   style="display:none"
+                                   onchange="fileSelected5(this)" />
+
+                                <div class="col-md-12 col-12  mobileBtn" style="margin-top:10px; margin-bottom:10px;">
+                                    <label class="upload-options">
+                                        <span style="position:initial;">Upload Fumigation</span>
+                                        <input id="getgallery5" type="file" class="image-upload" accept="image/*" />
+                                    </label>
+                                    <button type="button" class="btn btn-primary btn-lg file" value="Click Vehicle Photo" text-align:center" id="btnAttachment5" name="VehiclePhoto5" onclick="CaptureImg5()">Click Fumigation</button>
+                                </div>
+                        }
+                        else
+                        {
+
+                            <div class="row">
+                                <div class="col-md-6 col-6"><video id="video6" playsinline autoplay></video></div>
+
+                                <div class="col-md-6 col-6">
+                                    <canvas id="canvas6" width="475" height="475"></canvas>
+                                    <div id="imagewrapper6">
+                                        <image id="showimage6" preload="none" autoplay="autoplay" src="#" width="100%" height="auto"></image>
+                                    </div>
+                                </div>
+
+                                <input type="file"
+                                       id="capture6"
+                                       accept="image/*"
+                                       capture
+                                       multiple
+                                       name="capture6"
+                                       style="display:none"
+                                       onchange="fileSelected6(this)" />
+
+
+                                <div class="col-md-12 col-12 uploadBtns" style="margin-top:10px; margin-bottom:10px;">
+                                    <button class="btn btn-primary" value="Upload Vehicle Photo" text-align:center" id="btnAttachment6" name="VehiclePhoto6" onclick="CaptureImg6()">Upload Fumigation Photo</button>
+                                    <button class="btn btn-primary" id="btnCapture6">Click Fumigation Photo</button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <b style="padding-left:43%;padding-top:2%"><lable id="lblvalidate" style="color:red;"></lable></b>
+                <div class="form-group text-center mt-4 col-12">
+                    @if (ViewBag.IsMobile == "1")
+                    {
+                        <button class="btn-primary btn btn-lg saveButton" title="Submit" defaultenter="click" id="btnsave" ng-click="SaveRemoteContainerStuffing(@ViewBag.ContainerStuffingId)">  Save</button>
+
+                    }
+                    else
+                    {
+                        <button class="btn-primary btn btn-lg saveButton" title="Submit" defaultenter="click" id="btnsave" ng-click="RemoteContainerStuffing_SaveWebCam(@ViewBag.ContainerStuffingId)">  Save</button>
+                    }
+                </div>
+            </div>
+        </form>
+    </div>
+    <!--/row-->
+
+</section>
+<script type="text/javascript" src="~/Contents/Script/AngularController/RemoteContainerStuffing/RemoteContainerStuffingCreate.js"></script>
+<script type="text/javascript">
+    var isclick = 0;
+    var isclick1 = 0;
+    var isclick2 = 0;
+
+    var isUpload = 0;
+    var isUpload1 = 0;
+    var isUpload2 = 0;
+    $(function () {
+        $(".chzn-select").chosen({
+            width: "100%",
+            search_contains: true
+        });
+    });
+</script>
+<script>
+    function GetContainerNo() {
+        debugger;
+        var orderId = $("#orderId").val();
+        var shipperId = $("#shipperId").val();
+        var BrandId = $("#BrandId").val();
+        $.ajax({
+            method: 'Post',
+            url: '/RemoteUser/GetContainers',
+            data: { orderId: orderId, shipperid: shipperId, BrandId: BrandId },
+        }).then(function (data) {
+            debugger;
+            //  $('#ddlbrand').val('').trigger('chosen:updated');
+            var mySelect = $('#OrderContainerID');
+            //var chosenDivEle = mySelect.next();
+            //if (chosenDivEle.hasClass("chosen-container"))
+            //    fn_hideErrorLabel(chosenDivEle[0]);
+            mySelect.chosen("destroy");
+            setTimeout(function () {
+                mySelect[0].innerHTML = "<option value='' selected>Select Container No</option>";
+                for (var i = 0; i < data.ContainerList.length; i++) {
+                    mySelect[0].innerHTML += "<option value='" + data.ContainerList[i].ordercontainerId + "'>" + data.ContainerList[i].containerNumber + "</option>";
+                    //mySelect.append($('<option></option>').val(data[i].BrandId).html(data[i].BrandName));
+                }
+
+                mySelect.chosen();
+            }, 100);
+        }
+        );
+    }
+</script>
+
+<script>
+    function GetBrandInv() {
+        debugger;
+        var shipperId = $("#shipperId").val();
+        $.ajax({
+            method: 'Post',
+            url: '/RemoteUser/GetBrandBy_Shipper',
+            data: { shipperid: shipperId },
+        }).then(function (data) {
+            debugger;
+            var mySelect = $("#BrandId");
+            var chosenDivEle = mySelect.next();
+            if (chosenDivEle.hasClass("chosen-container"))
+                fn_hideErrorLabel(chosenDivEle[0]);
+            mySelect.chosen("destroy");
+            setTimeout(function () {
+                mySelect[0].innerHTML = "<option value='' selected>Select Brand</option>";
+                for (var i = 0; i < data.brandlist.length; i++) {
+                    debugger
+                    mySelect[0].innerHTML += "<option value='" + data.brandlist[i].BrandId + "'>" + data.brandlist[i].BrandName + "</option>";
+                    //mySelect.append($('<option></option>').val(data[i].BrandId).html(data[i].BrandName));
+                }
+
+                mySelect.chosen();
+            }, 100);
+
+        }
+        );
+    }
+    function GetInvoice() {
+        debugger;
+        var shipperId = $("#shipperId").val();
+        var BrandId = $("#BrandId").val();
+        $.ajax({
+            method: 'Post',
+            url: '/RemoteUser/GetInvoiceBy_Shipper_Brand',
+            data: { shipperid: shipperId, BrandId: BrandId },
+        }).then(function (data) {
+            debugger;
+            var myInvNo = $('#orderId');
+            //var chosenDivEle = mySelect.next();
+            //if (chosenDivEle.hasClass("chosen-container"))
+            //    fn_hideErrorLabel(chosenDivEle[0]);
+            myInvNo.chosen("destroy");
+            setTimeout(function () {
+                myInvNo[0].innerHTML = "<option value='' selected>Select Invoice</option>";
+                for (var i = 0; i < data.InvList.length; i++) {
+                    debugger
+                    myInvNo[0].innerHTML += "<option value='" + data.InvList[i].orderid + "'>" + data.InvList[i].shipperInvoiceNo + "</option>";
+                    //mySelect.append($('<option></option>').val(data[i].BrandId).html(data[i].BrandName));
+                }
+
+                myInvNo.chosen();
+            }, 100);
+
+
+
+        }
+        );
+    }
+    function GetLinearCustomSeal() {
+        debugger;
+        var orderContainerID = $("#OrderContainerID").val();
+        $.ajax({
+            method: 'Post',
+            url: '/RemoteUser/GetLinCstSealBy_Container',
+            data: { orderContainerID: orderContainerID },
+        }).then(function (data) {
+            debugger;
+            if (data.list[0][0] == "0")
+            {
+                toastr['warning']("Please assigne container for this Invoice in order screen.");
+                $("#btnsave").attr("disabled", true);
+            }
+            else
+            {
+                $("#btnsave").attr("disabled", false);
+                var CustomSeal = data.list[0].CustomSeal
+                var LinerSeal = data.list[0].LinerSeal
+                var GelPackets = data.list[0].GelPackets
+                var Fumigationtype = data.list[0].Fumigationtype
+
+                $("#LinerSeal").val(LinerSeal);
+                $("#CustomSeal").val(CustomSeal);
+                $("#lblGelPackets").html(GelPackets);
+                $("#lblFumType").html(Fumigationtype);
+            }
+           
+           // $("#lblRECDWT").html(RecWt);
+        }
+        );
+    }
+
+
+</script>
+
+<script>
+    $(document).ready(function () {
+        $("[name='LinerSeal'], [name='CustomSeal']").keyup(function (e) {
+            var max = 20;
+            if ($(e.target).val().length > max)
+                $(e.target).val($(e.target).val().substr(0, max));
+        });
+
+        $("#shipperId").focus();
+
+
+        var table = $('#myTable').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+
+
+        var errorMessages = {
+            notEmpty: "*Required",
+            validWholeNumber: "*Invalid Number",
+            validEmail: "*Invalid Email Id",
+            isValidEmailID_After_atrate: "*Invalid Email Id",
+            validateWebsite: "Invalid website name",
+            noContainSpecialCharacters: "*Special characters not allowed"
+        };
+        var objValidationParameter = {
+            ErrorMessages: errorMessages,
+            EnableOnChangeValidation: true,
+            ShowErrorLabel: true,
+            AddErrorClass: true
+        };
+        cv_initializeValidator(objValidationParameter);
+        @if(ViewBag.RemoteContainerStuffingInfo != null)
+            {
+                var ContainerStuffing = ViewBag.RemoteContainerStuffingInfo[0];
+                <text>
+        debugger;
+        isclick = 1;
+        isclick1 = 1;
+        isclick2 = 1;
+        $("#btnsave").html('Update');
+        $("[name=shipperId]").chosen().val('@ContainerStuffing.shipperId');
+        $("[name=shipperId]").trigger("chosen:updated");
+        $("[name=BrandId]").chosen().val('@ContainerStuffing.BrandId');
+        $("[name=BrandId]").trigger("chosen:updated");
+        $("[name=orderId]").chosen().val('@ContainerStuffing.orderId');
+        $("[name=orderId]").trigger("chosen:updated");
+        $("[name=OrderContainerID]").chosen().val('@ContainerStuffing.OrderContainerID');
+        $("[name=OrderContainerID]").trigger("chosen:updated");
+        $("[name=LinerSeal]").val('@ContainerStuffing.LinerSeal');
+        $("[name=CustomSeal]").val('@ContainerStuffing.CustomSeal');
+        $("[name=Remark]").val('@ContainerStuffing.Remark');
+        $("[name=NoBags]").val('@ContainerStuffing.NoOfBags');
+        //$("[name=lblFumType]").html('@ContainerStuffing.fumigationtype');
+       // $("[name=lblGelPackets]").html('@ContainerStuffing.GelPackets');
+
+        @if (ViewBag.IsMobile == "1")
+          {
+              <text>
+        $("#showimage1").attr("src", '@ContainerStuffing.LinerImgSrc');
+        $("#showimage3").attr("src", '@ContainerStuffing.CustomImgSrc');
+        $("#showimage5").attr("src", '@ContainerStuffing.FumigationImgSrc');
+        </text>
+          }
+          else
+          {
+              <text>
+        var canvas1 = document.getElementById('canvas2');
+        var ctx1 = canvas1.getContext('2d');
+        var image1 = new Image();
+        image1.width = 475;
+        image1.height = 475;
+        image1.onload = function () {
+            ctx1.drawImage(image1, 0, 0, image1.width, image1.height);
+        };
+        @*image1.src = "@ContainerStuffing.CustomImgSrc";*@
+        image1.src = "@ContainerStuffing.LinerImgSrc";
+
+
+        var canvas = document.getElementById('canvas4');
+        var ctx = canvas.getContext('2d');
+        var image = new Image();
+        image.width = 475;
+        image.height = 475;
+        image.onload = function () {
+            ctx.drawImage(image, 0, 0, image.width, image.height);
+        };
+        @*image.src = "@ContainerStuffing.LinerImgSrc";*@
+        image.src = "@ContainerStuffing.CustomImgSrc";
+
+        var canvas2 = document.getElementById('canvas6');
+        var ctx2 = canvas2.getContext('2d');
+        var image2 = new Image();
+        image2.width = 475;
+        image2.height = 475;
+        image2.onload = function () {
+            ctx2.drawImage(image2, 0, 0, image2.width, image2.height);
+        };
+        image2.src = "@ContainerStuffing.FumigationImgSrc";
+        </text>
+
+          }
+
+        </text>
+
+            }
+    else
+    {
+        <text>
+        isclick = 0;
+        isclick1 = 0;
+        isclick2 = 0;
+        </text>
+    }
+    });
+</script>
+
+<script>
+     @if (ViewBag.IsMobile!="1")
+     {
+         <text>
+    $(document).ready(function () {
+        debugger;
+        $("#imagewrapper2").hide();
+        $("#imagewrapper4").hide();
+        $("#imagewrapper6").hide();
+        let input = document.getElementById('capture2');
+        let input1 = document.getElementById('capture4');
+        let input2 = document.getElementById('capture6');
+
+        input.addEventListener('change', (ev) => {
+            console.dir(input.files[0]);
+            if (input.files[0].type.indexOf("image/") > -1) {
+                let img = document.getElementById('showimage2');
+                img.src = window.URL.createObjectURL(input.files[0]);
+            }
+
+        });
+
+        input1.addEventListener('change', (ev) => {
+            console.dir(input1.files[0]);
+
+            if (input1.files[0].type.indexOf("image/") > -1) {
+                let img1 = document.getElementById('showimage4');
+                img1.src = window.URL.createObjectURL(input1.files[0]);
+            }
+        });
+
+        input2.addEventListener('change', (ev) => {
+            console.dir(input2.files[0]);
+
+            if (input2.files[0].type.indexOf("image/") > -1) {
+                let img2 = document.getElementById('showimage6');
+                img2.src = window.URL.createObjectURL(input2.files[0]);
+            }
+        });
+
+        var video = document.querySelector("#video2");
+        var video1 = document.querySelector("#video4");
+        var video2 = document.querySelector("#video6");
+
+        // Basic settings for the video to get from Webcam
+        const constraints = {
+            audio: false,
+            video: {
+                width: 475, height: 475
+            }
+        };
+
+        // This condition will ask permission to user for Webcam access
+        if (navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia(constraints)
+                .then(function (stream) {
+                    video.srcObject = stream;
+                })
+                .catch(function (err0r) {
+                    console.log("Something went wrong!");
+                });
+        }
+
+        function stop(e) {
+            var stream = video.srcObject;
+            var tracks = stream.getTracks();
+
+            for (var i = 0; i < tracks.length; i++) {
+                var track = tracks[i];
+                track.stop();
+            }
+            video.srcObject = null;
+        }
+
+
+
+        // Basic settings for the video to get from Webcam
+        const constraints1 = {
+            audio: false,
+            video: {
+                width: 475, height: 475
+            }
+        };
+
+        // This condition will ask permission to user for Webcam access
+        if (navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia(constraints1)
+                .then(function (stream) {
+                    video1.srcObject = stream;
+                })
+                .catch(function (err0r) {
+                    console.log("Something went wrong!");
+                });
+        }
+
+        function stop(e) {
+            var stream = video1.srcObject;
+            var tracks = stream.getTracks();
+
+            for (var i = 0; i < tracks.length; i++) {
+                var track = tracks[i];
+                track.stop();
+            }
+            video1.srcObject = null;
+        }
+
+
+
+        // Basic settings for the video to get from Webcam
+        const constraints2 = {
+            audio: false,
+            video: {
+                width: 475, height: 475
+            }
+        };
+
+        // This condition will ask permission to user for Webcam access
+        if (navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia(constraints2)
+                .then(function (stream) {
+                    video2.srcObject = stream;
+                })
+                .catch(function (err0r) {
+                    console.log("Something went wrong!");
+                });
+        }
+
+        function stop(e) {
+            var stream = video2.srcObject;
+            var tracks = stream.getTracks();
+
+            for (var i = 0; i < tracks.length; i++) {
+                var track = tracks[i];
+                track.stop();
+            }
+            video2.srcObject = null;
+        }
+
+        $("#btnCapture2").click(function () {
+            isclick = 1; isUpload = 0;
+            //  $("#lblerr1").html('');
+            var canvas = document.getElementById('canvas2');
+            var context = canvas.getContext('2d');
+
+            // Capture the image into canvas from Webcam streaming Video element
+            context.drawImage(video, 0, 0);
+            return false;
+        });
+
+        $("#btnCapture4").click(function () {
+            isclick1 = 1; isUpload1 = 0;
+            // $("#lblerr2").html('');
+            var canvas = document.getElementById('canvas4');
+            var context = canvas.getContext('2d');
+
+            // Capture the image into canvas from Webcam streaming Video element
+            context.drawImage(video1, 0, 0);
+            return false;
+        });
+
+        $("#btnCapture6").click(function () {
+            isclick2 = 1; isUpload2 = 0;
+            //  $("#lblerr").html('');
+            var canvas = document.getElementById('canvas6');
+            var context = canvas.getContext('2d');
+
+            // Capture the image into canvas from Webcam streaming Video element
+            context.drawImage(video2, 0, 0);
+            return false;
+        });
+
+
+    });
+    </text>
+    }
+    else
+    {
+    <text>
+    $("#imagewrapper1").show(); $("#imagewrapper3").show(); $("#imagewrapper5").show();
+    $("#canvas2").hide(); $("#canvas4").hide(); $("#canvas6").hide();
+
+
+    let input1 = document.getElementById('capture1');
+    let input3 = document.getElementById('capture3');
+    let input5 = document.getElementById('capture5');
+
+    let Inpgallery1 = document.getElementById('getgallery1');
+    let Inpgallery3 = document.getElementById('getgallery3');
+    let Inpgallery5= document.getElementById('getgallery5');
+
+    input1.addEventListener('change', (ev) => {
+        console.dir(input1.files[0]);
+        if (input1.files[0].type.indexOf("image/") > -1) {
+            let img = document.getElementById('showimage1');
+            img.src = window.URL.createObjectURL(input1.files[0]);
+        }
+    })
+    input3.addEventListener('change', (ev) => {
+        console.dir(input3.files[0]);
+        if (input3.files[0].type.indexOf("image/") > -1) {
+            let img = document.getElementById('showimage3');
+            img.src = window.URL.createObjectURL(input3.files[0]);
+        }
+    })
+    input5.addEventListener('change', (ev) => {
+        console.dir(input5.files[0]);
+        if (input5.files[0].type.indexOf("image/") > -1) {
+            let img = document.getElementById('showimage5');
+            img.src = window.URL.createObjectURL(input5.files[0]);
+        }
+    })
+
+
+    Inpgallery1.addEventListener('change', (ev) => {
+        isclick = 1;
+        isUpload = 1;
+        console.dir(Inpgallery1.files[0]);
+        if (Inpgallery1.files[0].type.indexOf("image/") > -1) {
+            let img = document.getElementById('showimage1');
+            img.src = window.URL.createObjectURL(Inpgallery1.files[0]);
+        }
+    })
+    Inpgallery3.addEventListener('change', (ev) => {
+        isclick1 = 1;
+        isUpload1 = 1;
+        console.dir(Inpgallery3.files[0]);
+        if (Inpgallery3.files[0].type.indexOf("image/") > -1) {
+            let img = document.getElementById('showimage3');
+            img.src = window.URL.createObjectURL(Inpgallery3.files[0]);
+        }
+    })
+    Inpgallery5.addEventListener('change', (ev) => {
+        isclick2 = 1;
+        isUpload2 = 1;
+        console.dir(Inpgallery5.files[0]);
+        if (Inpgallery5.files[0].type.indexOf("image/") > -1) {
+            let img = document.getElementById('showimage5');
+            img.src = window.URL.createObjectURL(Inpgallery5.files[0]);
+        }
+    })
+
+    </text>
+    }
+
+
+
+
+
+</script>
+<script type="text/javascript">
+    function CaptureImg2() {
+        isclick = 1;
+        isUpload = 1;
+        $("#imagewrapper2").show(); $("#canvas2").hide();
+        $("#lblerr").html('');
+        document.getElementById('capture2').click();
+    }
+    function CaptureImg4() {
+        isclick1 = 1;
+        isUpload1 = 1;
+        $("#imagewrapper4").show(); $("#canvas4").hide();
+        $("#lblerr").html('');
+        document.getElementById('capture4').click();
+    }
+    function CaptureImg6() {
+        isclick2 = 1;
+        isUpload2 = 1;
+        $("#imagewrapper6").show(); $("#canvas6").hide();
+        $("#lblerr").html('');
+        document.getElementById('capture6').click();
+    }
+
+
+
+    //for mobile view
+    function CaptureImg1() {
+        isclick = 1;
+        isUpload = 0;
+        $("#imagewrapper1").show();
+        $("#lblerr").html('');
+        document.getElementById('capture1').click();
+    }
+    function CaptureImg3() {
+        isclick1 = 1;
+        isUpload1 = 0;
+        $("#imagewrapper3").show();
+        $("#lblerr").html('');
+        document.getElementById('capture3').click();
+
+    } function CaptureImg5() {
+        isclick2 = 1;
+        isUpload2 = 0;
+        $("#imagewrapper5").show();
+        $("#lblerr").html('');
+        document.getElementById('capture5').click();
+    }
+
+    function fileSelected1(input1) {
+        document.getElementById('btnAttachment1').value = "File: " + input1.files[0].name
+    }
+
+    function fileSelected3(input3) {
+        document.getElementById('btnAttachment3').value = "File: " + input3.files[0].name
+    }
+
+    function fileSelected5(input5) {
+        document.getElementById('btnAttachment5').value = "File: " + input5.files[0].name
+    }
+
+
+</script>
+
+<script>
+    $('input').keypress(function (e) {
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+</script>

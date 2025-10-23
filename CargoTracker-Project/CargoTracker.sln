@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.23107.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CargoTracker", "CargoTracker\CargoTracker.csproj", "{501B5D1E-E1D0-4D31-B410-8C3CC212F061}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonUtility", "CommonUtility\CommonUtility.csproj", "{1EB2776B-C8A1-4108-98A8-8EF921335BA3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAccessLayer\DataAccessLayer.csproj", "{4B2864EC-855B-4B57-BEE7-6ABF34E644B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CargoApi", "CargoApi\CargoApi.csproj", "{D5FE4212-12C0-44A7-A201-DCDDE364803D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{501B5D1E-E1D0-4D31-B410-8C3CC212F061}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{501B5D1E-E1D0-4D31-B410-8C3CC212F061}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{501B5D1E-E1D0-4D31-B410-8C3CC212F061}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{501B5D1E-E1D0-4D31-B410-8C3CC212F061}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1EB2776B-C8A1-4108-98A8-8EF921335BA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EB2776B-C8A1-4108-98A8-8EF921335BA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EB2776B-C8A1-4108-98A8-8EF921335BA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EB2776B-C8A1-4108-98A8-8EF921335BA3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B2864EC-855B-4B57-BEE7-6ABF34E644B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B2864EC-855B-4B57-BEE7-6ABF34E644B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B2864EC-855B-4B57-BEE7-6ABF34E644B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B2864EC-855B-4B57-BEE7-6ABF34E644B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D5FE4212-12C0-44A7-A201-DCDDE364803D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5FE4212-12C0-44A7-A201-DCDDE364803D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5FE4212-12C0-44A7-A201-DCDDE364803D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5FE4212-12C0-44A7-A201-DCDDE364803D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

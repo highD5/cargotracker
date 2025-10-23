@@ -1,0 +1,9 @@
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\bin\Release\DataAccessLayer.dll
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\bin\Release\DataAccessLayer.pdb
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\bin\Release\CommonUtility.dll
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\bin\Release\MySql.Data.dll
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\bin\Release\CommonUtility.pdb
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\bin\Release\MySql.Data.xml
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\obj\Release\DataAccessLayer.csprojResolveAssemblyReference.cache
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\obj\Release\DataAccessLayer.dll
+F:\Mangesh\PROJECTS\SVN\Cargo_Tracker_Test\DataAccessLayer\obj\Release\DataAccessLayer.pdb

@@ -1,0 +1,222 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Order";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<section id="title-section">
+    View Order
+    <a data-toggle="tooltip" class="tip-right" title="" data-original-title="This screen will show all the orders.">
+        <i class="fa fa-question-circle"></i>
+    </a>
+
+    <div class="right-buttons">
+        <button class="default-icon btn-primary" title="Add New Order" onclick="window.location = '/Order/Order_Create'"> <i class="fa fa-plus-circle"></i> Add</button>
+        <button class="btn-primary default-icon" id="btnExport" title="Export to Excel" onclick="ExportToExcel();"> <i class="far fa-file-excel"></i> Export to Excel</button>
+    </div>
+</section>
+<section id="main-section">
+    <div class="container-fluid">
+        <form id="FrmOrderView">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label"> Shipper Invoice Date </label>
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6 col-6">
+                                        <input type="text" name="FromDate" id="FromDate" class="form-control date-picker hasDatepicker" placeholder="From Date">
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-6">
+                                        <input type="text" name="ToDate" id="ToDate" class="form-control date-picker hasDatepicker" placeholder="To Date">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Shipping Bill Date </label>
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6 col-6">
+                                        <input type="text" name="BillFrmDt" class="form-control date-picker hasDatepicker" placeholder="From Date">
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-6">
+                                        <input type="text" name="BillToDt" class="form-control date-picker hasDatepicker" placeholder="To Date">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-2 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Order Status</label>
+                                <select class="form-control  " name="Status" id="Status">
+                                    <option value="1" selected="Open">Open</option>
+                                    <option value="2">Closed</option>
+                                    <option value="3">Disabled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6 col-12 mt-4">
+                            <button class="btn btn-primary " id="btnsaveok" title="Apply" onclick="GetData();"> Ok</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+            <div class="table-responsive">
+                <table id="myTable" class="table table-striped table-bordered table-hover shipper-table">
+                    <thead>
+                        <tr>
+                            <th width="5%" class="text-center">Ref #</th>
+                            <th width="10%" class="text-center">Shipper Invoice No</th>
+                            <th width="10%" class="text-center">Shipper Invoice Date</th>
+                            <th width="10%" class="text-center"> Shipper Code</th>
+                            <th width="10%" class="text-center">Shipper Name</th>
+                            <th class="text-center">Fumigation Company </th>
+                            <th class="text-center">Fumigation</th>
+                            <th class="text-center">Gel Packets </th>
+                            <th class="text-center">Surveyor </th>
+                            <th class="text-center">No. of Containers </th>
+                            <th class="text-center">Shipping Bill No. </th>
+                            <th class="text-center">Shipping Bill Date</th>
+                            <th class="text-center"> BL. No.</th>
+                            <th> </th>
+                        </tr>
+                    </thead>
+                    <tbody class="upper">
+                        @{
+                            if (ViewBag.OrderList != null)
+                            {
+                                foreach (var item in ViewBag.OrderList)
+                                {
+
+                                    <tr orderid="@item.orderId">
+                                        <td class="text-center">@item.orderId</td>
+                                        <td class="text-center">@item.ShipperInvoiceNo</td>
+                                        @*<td class="text-center">*@
+                                        <td class="text-center">
+                                            @if (item.ShipperInvoice != null)
+                                            {
+                                           
+                                                DateTime date = Convert.ToDateTime(item.ShipperInvoice);
+                                                <span style="display:none">@("" + date.Year + (date.Month > 9 ? date.Month.ToString() : "0" + date.Month) + (date.Day > 9 ? date.Day.ToString() : "0" + date.Day))</span>
+                                            
+                                                <text>
+                                            @item.ShipperInvoice
+                                            </text>
+                                             } 
+                                        </td>
+
+                                        @*@(item.ShipperInvoice == null ? "" : item.ShipperInvoice)
+                                        </td>*@
+                                        <td class="text-center">@item.shipperCode</td>
+                                        <td class="text-center">@item.shipperName</td>
+                                        <td class="text-center">@item.FumigationCompany</td>
+                                        <td class="text-center">@item.fumigationtype</td>
+                                        <td class="text-center">@item.gelpackets</td>
+                                        <td class="text-center">@item.Surveyor</td>
+                                        <td class="text-center">@item.containercount</td>
+                                        <td class="text-center">@item.shippingBillNo</td>
+                                        @*<td class="text-center">@(item.shippingbill == null ? "" : item.shippingbill)</td>*@
+                                         <td class="text-center">
+                                            @if (item.shippingbill != null)
+
+                                            {
+                                                DateTime date = Convert.ToDateTime(item.ShipperInvoice);
+                                                <span style="display:none">@("" + date.Year + (date.Month > 9 ? date.Month.ToString() : "0" + date.Month) + (date.Day > 9 ? date.Day.ToString() : "0" + date.Day))</span>
+
+                                                <text>
+                                            @item.shippingbill
+                                            </text>
+                                            }
+                                        </td>
+
+                                        <td class="text-center">@item.BLNo</td>
+                                        <td><a href="/Order/Order_Create?id=@item.orderId" title="Edit"><i class="fa fa-edit"></i></a></td>
+                                    </tr>
+                                }
+                            }
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+</div>
+    <!--/row-->
+
+</section>
+<script type="text/javascript" src="~/Contents/Script/AngularController/Order/OrderCreate.js"></script>
+
+<script>
+$(document).ready(function(){
+
+// Date picker
+$('.hasDatepicker').datepicker({
+    format: 'dd-M-yyyy',
+todayHighlight: true,
+
+});
+});
+</script>
+<script>
+         $(document).ready(function() {
+            var table = $('#myTable').DataTable({
+               /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+                "scrollY": '58vh',
+                "scrollX": true,
+               'select': {
+                  'style': 'multi'
+               },
+               'order': [[0, 'desc']],
+         	  "bPaginate": true,
+             "bLengthChange": true,
+             "bFilter": true,
+             "bInfo": true,
+             "bAutoWidth": false
+            });
+         });
+</script>
+<script>
+
+    angular.module("Lms", []).controller("Ctrl", function ($scope, $http, $compile) {
+    });
+    function ExportToExcel() {
+        debugger;
+        $("#btnExport").attr('disabled', true);
+        $("#btnExport").html('Processing...');
+        var filter = $("input.form-control.form-control-sm").val();
+        var button = event.target, previousText = button.innerHTML;
+        var queryString = "filter=" + filter + "&FromDate=" + $("[name='FromDate']").val() + "&ToDate=" + $("[name='ToDate']").val() + "&BillFrmDt=" + $("[name='BillFrmDt']").val() + "&BillToDt=" + $("[name='BillToDt']").val() + "&Status=" + $("[name='Status']").val();
+        var rowElement = button.closest("tr");
+        $.ajax({
+            method: 'Post',
+            async: false,
+            url: '/Order/ExportToExcel',
+            data: queryString,
+        }).then(function (data) {
+            debugger;
+            if (data != "") {
+                downloadfile(data);
+                $("#btnExport").attr('disabled', false);
+                $("#btnExport").html('Export to Excel');
+            }
+            else {
+                $("#btnExport").attr('disabled', false);
+                $("#btnExport").html('Export to Excel');
+            }
+        });
+
+    }
+    function downloadfile(url) {
+        debugger;
+        var a = document.createElement("a");
+        a.href = url;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+</script>

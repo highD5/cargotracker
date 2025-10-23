@@ -1,0 +1,137 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Shippers";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<section id="title-section">
+    Shipper
+    <a data-toggle="tooltip" class="tip-right" title="" data-original-title="Using this screen you can View / Add / Edit the Shipper. Click + to add a new Shipper or click Edit to edit the Shipper details.">
+        <i class="fa fa-question-circle"></i>
+    </a>
+    <div class="right-buttons">
+        <button class="default-icon btn-primary" title="Create Shipper" onclick="window.location = '/Shippers/Shippers_Create'"> <i class="fa fa-plus-circle"></i> Add</button>
+        <button class="btn-primary default-icon" id="btnExport" title="Export to Excel" onclick="exportExcel();"> <i class="far fa-file-excel"></i> Export to Excel</button>
+    </div>
+</section>
+<section id="main-section">
+    <div class="container-fluid">
+        <div class="table-responsive">
+            <table id="myTable" class="table table-striped table-bordered table-hover shipper-table">
+                <thead>
+                    <tr>
+
+                        <th width="8%">Shipper Code</th>
+                        <th width="15%">Shipper Name</th>
+                        <th width="10%"> Address</th>
+                        <th>City</th>
+                        <th>State </th>
+                        <th>Country </th>
+                        <th>IEC </th>
+                        <th>GST </th>
+                        <th>Phone1 </th>
+                        <th>Phone2 </th>
+                        <th>Reporting Email(s)</th>
+                        <th>Username </th>
+                        <th>Password </th>
+                        <th>Phyto User Id </th>
+                        <th>Phyto Password </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody class="upper">
+                    @{
+                        if (ViewBag.ShipperList != null)
+                        {
+                            foreach (var item in ViewBag.ShipperList)
+                            {
+
+                                <tr shipperid="@item.ShipperId">
+                                    <td class="text-left">@item.ShipperCode</td>
+                                    <td class="text-left">@item.ShipperName</td>
+                                    <td class="text-left">@item.Address</td>
+                                    <td class="text-left">@item.City</td>
+                                    <td class="text-left">@item.State</td>
+                                    <td class="text-left">@item.Country</td>
+                                    <td class="text-left">@item.IEC</td>
+                                    <td class="text-left">@item.GST</td>
+                                    <td class="text-left">@item.Phone</td>
+                                    <td class="text-left">@item.Phone2</td>
+                                    <td class="text-left">@item.ReportingEmails</td>
+                                    <td class="text-left">@item.Username</td>
+                                    <td class="text-left">@item.Password</td>
+                                    <td class="text-left">@item.PhytoId</td>
+                                    <td class="text-left">@item.PhytoPass</td>
+                                    <td><a href="/Shippers/Shippers_Create?id=@item.ShipperId" title="Edit"><i class="fa fa-edit"></i></a></td>
+                                </tr>
+                            }
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!--/row-->
+
+</section>
+<script>
+         $(document).ready(function() {
+            var table = $('#myTable').DataTable({
+               /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+                "scrollY": '58vh',
+                "scrollX": true,
+               'select': {
+                  'style': 'multi'
+               },
+               'order': [[1, 'asc']],
+         	  "bPaginate": true,
+             "bLengthChange": true,
+             "bFilter": true,
+             "bInfo": true,
+             "bAutoWidth": false
+            });
+         });
+</script>
+
+<script>
+
+    angular.module("Lms", []).controller("Ctrl", function ($scope, $http, $compile) {
+    });
+
+    function exportExcel() {
+        debugger;
+        $("#btnExport").attr('disabled', true);
+        $("#btnExport").html('Processing...');
+        var filter = $("input.form-control.form-control-sm").val();
+        var button = event.target, previousText = button.innerHTML;
+        var queryString = "filter=" + filter;
+        var rowElement = button.closest("tr");
+        $.ajax({
+            method: 'Post',
+            async: false,
+            url: '/Shippers/ExportToExcel',
+            data: queryString,
+        }).then(function (data) {
+            debugger;
+            if (data != "") {
+                downloadfile(data);
+                $("#btnExport").attr('disabled', false);
+                $("#btnExport").html('Export to Excel');
+            }
+            else {
+                $("#btnExport").attr('disabled', false);
+                $("#btnExport").html('Export to Excel');
+            }
+        });
+       
+    }
+
+    function downloadfile(url) {
+        debugger;
+        var a = document.createElement("a");
+        a.href = url;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+</script>

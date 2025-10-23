@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <!--Datatable css-->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/dataTables.checkboxes.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker3.min.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/style.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/chosen.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/custom.css">
+
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/remote.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/modern-tab.css">
+
+
+
+
+
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap4.min.js"></script>
+    <script defer src="https://use.fontawesome.com/releases/v5.7.2/js/all.js" integrity="sha384-0pzryjIRos8mFBWMzSSZApWtPl/5++eIfzYmTgBBmXYdhvxPc+XcFEk+zJwDgWbP" crossorigin="anonymous"></script>
+    <script src="~/Contents/Script/MainScript/global.js"></script>
+    <script src="~/Contents/Script/MainScript/dataTables.checkboxes.min.js"></script>
+    <!--Toaster files-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.js"></script>
+    <script src="~/Contents/Script/MainScript/chosen.js"></script>
+    <script src="~/Contents/Script/MainScript/toastr-script.js"></script>
+
+    <script src="~/Contents/Script/CustomAlert.js"></script>
+    <script src="~/Contents/Script/CommonValidations.js"></script>
+    <script src="~/Contents/Script/CommonMethods.js"></script>
+
+    <script src="@Url.Content("~/Contents/Script/MainScript/angular.js")"></script>
+
+  
+
+    <script>
+ $(document).ready(function(){
+// Tooltip
+
+    $(".tip-top").tooltip({placement : 'top'});
+    $(".tip-right").tooltip({placement : 'right'});
+    $(".tip-bottom").tooltip({placement : 'bottom'});
+    $(".tip-left").tooltip({ placement : 'left'});
+
+
+
+});
+    </script>
+
+</head>
+<body ng-app="Lms" ng-controller="Ctrl">
+    <nav class="navbar navbar-expand-md navbar-light bg-white flex-column fixed-top">
+        <div class="w-100 d-flex navbar-light top-bar">
+
+            <a class="navbar-brand" href="#"><img src="~/Contents/images/cargo-tracker-logo.png" width="140px" title="Lead Victor"></a>
+
+            <div class="client-logo ml-auto"><img src="~/Contents/images/shrowdhisri-logo.jpg" title="Thinkinno Technoplogies Pvt. Ltd." width="170px"></div>
+        </div>
+        <div class="w-100 navbar-light menu-bar mobileuser" id="navbarNav ">
+            <div class="row">
+                <div class="col-12 text-center ">
+                    <a class="float-left" href="/Dashboard/Remote_Index" title="Go to Home"><i class="fas fa-arrow-circle-left"></i> </a>
+                    <a href="/Dashboard/Remote_Index" class="title"></a>
+                    <a class="logout btn-danger" href="/Home/LogOut" title="logout"><i class="fas fa-power-off "></i> </a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+    <div class="clearfix"></div>
+        @RenderBody()
+    <footer id="footer" class="fixed-bottom">
+        <div class="container-fluid"></div>
+    </footer>
+</body>
+</html>
+
+<script>
+        var titleEle = document.querySelector("a.title");
+        if (titleEle)
+        {
+            var split = window.location.pathname.split("/");
+            var pageName = split[split.length - 1].toLowerCase(), title="";
+            if (pageName.includes("arrival"))
+                title = "Cargo Arrival";
+            else if (pageName.includes("unloading"))
+                title = "Cargo Unloading";
+            else if (pageName.includes("stuffing"))
+                title = "Cargo Stuffing";
+            titleEle.innerHTML = title;
+        }
+</script>

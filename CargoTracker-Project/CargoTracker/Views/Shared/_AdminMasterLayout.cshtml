@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+@using DataAccessLayer.Tables
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <!--Datatable css-->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/dataTables.checkboxes.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker3.min.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/style.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/chosen.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/custom.css">
+
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/modern-tab.css">
+
+    <link href="~/Contents/Style/MainStyle/magnific-popup.css" rel="stylesheet" />
+
+
+
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"
+            integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+            crossorigin="anonymous"></script>
+    <!-- Magnific Popup core JS file -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap4.min.js"></script>
+    <script defer src="https://use.fontawesome.com/releases/v5.7.2/js/all.js" integrity="sha384-0pzryjIRos8mFBWMzSSZApWtPl/5++eIfzYmTgBBmXYdhvxPc+XcFEk+zJwDgWbP" crossorigin="anonymous"></script>
+    <script src="~/Contents/Script/MainScript/global.js"></script>
+    <script src="~/Contents/Script/MainScript/dataTables.checkboxes.min.js"></script>
+    <!--Toaster files-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.js"></script>
+    <script type="text/javascript" src="~/Contents/Script/MainScript/chosen.js"></script>
+    <script type="text/javascript" src="~/Contents/Script/MainScript/toastr-script.js"></script>
+
+    <script type="text/javascript" src="~/Contents/Script/CommonValidations.js"></script>
+    <script type="text/javascript" src="~/Contents/Script/CommonMethods.js"></script>
+    <script type="text/javascript" src="~/Contents/Script/CustomAlert.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="@Url.Content("~/Contents/Script/MainScript/angular.js")"></script>
+
+
+    <script>
+        $(document).ready(function () {
+            // Tooltip
+
+            $(".tip-top").tooltip({ placement: 'top' });
+            $(".tip-right").tooltip({ placement: 'right' });
+            $(".tip-bottom").tooltip({ placement: 'bottom' });
+            $(".tip-left").tooltip({ placement: 'left' });
+
+
+
+        });
+    </script>
+
+</head>
+<body ng-app="Lms" ng-controller="Ctrl">
+    @{
+        Users userMaster = ((Users)Session["UserInfo"]);
+        <nav class="navbar navbar-expand-md navbar-light bg-white flex-column fixed-top">
+            <div class="w-100 d-flex navbar-light top-bar">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>
+                <a class="navbar-brand" href="#"><img src="~/Contents/images/cargo-tracker-logo.png" width="140px" title=""></a>
+
+                <div class="client-logo ml-auto"><img src="~/Contents/images/shrowdhisri-logo.jpg" title="" width="170px"></div>
+            </div>
+            <div class="collapse navbar-collapse navbar-light menu-bar" id="navbarNav">
+
+
+
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Dashboard", "Admin_Index", "Dashboard")</li>
+                    @if (userMaster.ManageMasters == 1)
+                    {
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Orders</a>
+
+                            <ul class="dropdown-menu">
+                                <li>@Html.ActionLink("View", "Order_View", "Order")</li>
+                                <li>@Html.ActionLink("Create", "Order_Create", "Order")</li>
+                            </ul>
+
+                        </li>
+                    }
+                    @if (userMaster.Arrival == 1)
+                    {
+                        <li>@Html.ActionLink("Arrival", "Arrival_AdminView", "Arrival")</li>
+                    }
+
+                    @if (userMaster.Allocation == 1)
+                    {
+                        @*<li class="dropdown">*@
+                        @*<a href="#" class="dropdown-toggle" data-toggle="dropdown">Allocation</a>
+                            <ul class="dropdown-menu">*@
+
+                        <li>@Html.ActionLink("Allocation", "Allocation_View", "Allocation")</li>
+                                @*<li>@Html.ActionLink("Allocate", "Allocate_Create", "Allocation")</li>*@
+
+                                @*</ul>
+                                    </li>*@
+                    }
+
+                    @if (userMaster.ManageMasters == 1)
+                    {
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Shippers</a>
+                            <ul class="dropdown-menu">
+
+                                <li>@Html.ActionLink("View", "Shippers_View", "Shippers")</li>
+                                <li>@Html.ActionLink("Create", "Shippers_Create", "Shippers")</li>
+
+                            </ul>
+                        </li>
+                        <!-- <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Vendors</a>
+                            <ul class="dropdown-menu">
+
+                                <li>@Html.ActionLink("View", "Vendor_View", "Vendor")</li>
+                                <li>@Html.ActionLink("Create", "Vendor_Create", "Vendor")</li>
+
+                            </ul>
+                        </li>-->
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Varieties</a>
+                            <ul class="dropdown-menu">
+
+                                <li>@Html.ActionLink("View", "Varieties_View", "Varieties")</li>
+                                <li>@Html.ActionLink("Create", "Varieties_Create", "Varieties")</li>
+
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Brands</a>
+                            <ul class="dropdown-menu">
+                                <li>@Html.ActionLink("View", "Brands_View", "Brands")</li>
+                                <li>@Html.ActionLink("Create", "Brands_Create", "Brands")</li>
+
+                            </ul>
+                        </li>
+                            <!-- <li class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Shipping Lines</a>
+                                <ul class="dropdown-menu">
+
+                                    <li>@Html.ActionLink("View", "ShippingLines_View", "ShippingLines")</li>
+                                    <li>@Html.ActionLink("Create", "ShippingLines_Create", "ShippingLines")</li>
+
+                                </ul>
+                            </li>-->
+
+                            <li>@Html.ActionLink("Unloading Locations", "UnloadingLocation_View", "UnloadingLocation")</li>
+                    }
+
+
+                    @if (userMaster.ManageUsers == 1)
+                    {
+                        <li>@Html.ActionLink("Users", "Users_View", "Users")</li>
+
+
+                    }
+                    @if (userMaster.ManageMasters == 1)
+                    {
+                        <li>@Html.ActionLink("Customer Update", "CustomerUpdate_View", "CustomerUpdate")</li>
+                    }
+
+
+
+                </ul>
+
+
+
+                <ul class="navbar-nav  ml-auto">
+
+
+                    <li>
+                        <div class="navbar-btn dropdown	">
+                            <a class="btn  dropdown-toggle" data-toggle="dropdown" href="#" style="text-transform:capitalize">
+                                @Session["User_Name"]
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+
+                                <a class="dropdown-item" href="/Home/LogOut"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    }
+    @RenderBody()
+    <footer id="footer" class="fixed-bottom">
+        <div class="container-fluid"></div>
+    </footer>
+
+
+
+
+</body>
+</html>

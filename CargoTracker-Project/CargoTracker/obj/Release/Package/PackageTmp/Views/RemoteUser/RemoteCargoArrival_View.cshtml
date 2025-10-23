@@ -1,0 +1,147 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Arrival";
+    Layout = "~/Views/Shared/_RemoteMasterLayout.cshtml";
+}
+<section id="title-section">
+    <div class="right-buttons">
+        <button class="default-icon btn-primary" title="Create Cargo Arrival" onclick="window.location = '/RemoteUser/RemoteCargoArrival_Create'"> <i class="fa fa-plus-circle"></i> Add</button>
+        @*<button class="btn-primary default-icon" id="btnExport" title="Export to Excel" onclick="exportExcel();"> <i class="far fa-file-excel"></i> Export to Excel</button>*@
+    </div>
+</section>
+<section id="main-section">
+    <div class="container-fluid">
+        <div class="table-responsive">
+            <table id="myTable" class="table table-striped table-bordered table-hover shipper-table text-left">
+                <thead>
+                    <tr>
+                        <th class="text-left">Shipper</th>
+                        <th class="text-center">Brand</th>
+                        <th class="text-center">Sup Inv No.</th>
+                        <th class="text-center">Vehicle No</th>
+                        <th class="text-center">Arrival Date</th>
+                        <th class="text-center">Unloading Date</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody class="upper">
+                    @{
+                        if (ViewBag.RemoteCargoArrivalList != null)
+                        {
+                            foreach (var item in ViewBag.RemoteCargoArrivalList)
+                            {
+
+                                <tr>
+                                    <td class="text-left">@item.ShipperName</td>
+                                    <td class="text-center">@item.BrandName</td>
+                                    <td class="text-center">@item.SupplierInvoiceNo</td>
+                                    <td class="text-center">@item.VehicleNo</td>
+                                    @*<td class="text-center">@item.ArrivalDate.ToString("dd-MMM-yyyy")</td>*@
+
+                                    <td class="text-center">
+                                        @{
+                                            DateTime date = Convert.ToDateTime(item.ArrivalDate);
+                                            <span style="display:none">@("" + date.Year + (date.Month > 9 ? date.Month.ToString() : "0" + date.Month) + (date.Day > 9 ? date.Day.ToString() : "0" + date.Day))</span>
+                                        }
+                                        @item.ArrivalDate.ToString("dd-MMM-yyyy")
+
+                                    </td>
+
+
+
+                                    @*<td class="text-center">@(item.UnloadingDate.Year == 1 ? "" : item.UnloadingDate.ToString("dd-MMM-yyyy"))</td>*@       
+                                    <td class="text-center">
+                                        @if (item.UnloadingDate.Year != 1)
+                                        {
+                                            
+                                                date = Convert.ToDateTime(item.ArrivalDate);
+                                                <span style="display:none">@("" + date.Year + (date.Month > 9 ? date.Month.ToString() : "0" + date.Month) + (date.Day > 9 ? date.Day.ToString() : "0" + date.Day))</span>
+                                          
+                                           <text>
+                                              @item.UnloadingDate.ToString("dd-MMM-yyyy")
+                                             </text>
+                                }
+                                    </td>
+
+
+                                 <td><a href="/RemoteUser/RemoteCargoArrival_Create?id=@item.CargoArrivalId"><i class="fa fa-edit"></i></a></td>
+                                </tr>
+                            }
+                        }
+                    }
+                    @*<tr>
+                        <td class="text-left">Olam</td>
+                        <td class="text-left">MAMA AFRICA 50 KG</td>
+
+                        <td>1234</td>
+
+                        <td><a href="remote-cargo-arrival.html">Edit</a></td>
+
+
+                    </tr>*@
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <!--/row-->
+
+</section>
+
+<script src="~/Contents/Script/AngularController/RemoteCargoArraival/RemoteCargoArrivalCreate.js"></script>
+<script>
+         $(document).ready(function() {
+            var table = $('#myTable').DataTable({
+               /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+                "scrollY": '58vh',
+                "scrollX": true,
+               'select': {
+                  'style': 'multi'
+               },
+               'order':[],// false,
+         	  "bPaginate": true,
+             "bLengthChange": true,
+             "bFilter": true,
+             "bInfo": true,
+             "bAutoWidth": false
+            });
+         });
+</script>
+<script>
+         $("#asignLead").click(function () {
+               $(".assignLeadLabel").text(function(i, text){
+                   return text === "Off" ? "On" : "Off";
+               })
+            });
+         $("#assignTask").click(function () {
+               $(".assignTaskLabel").text(function(i, text){
+                   return text === "Off" ? "On" : "Off";
+               })
+            });
+
+
+</script>
+<script>
+         $(document).ready(function () {
+         	$(".saveButton").click(function(){
+         		 toastr['success']("Saved successfully.");
+				 setTimeout(function() {
+  window.location.href = "Remote-user.html";
+}, 2000);
+             });
+
+         toastr.options = {
+           "debug": false,
+           "positionClass": "toast-bottom-right",
+           "onclick": null,
+           "fadeIn": 300,
+           "fadeOut": 500,
+           "timeOut": 3000,
+           "extendedTimeOut": 1000
+         }
+         });
+
+</script>
+

@@ -1,0 +1,114 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - UnloadingLocation";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<section id="title-section">
+    Unloading Location
+    <div class="right-buttons">
+        <button class="btn btn-outline-dark" title="Cancel" onclick="location.href='@Url.Action("UnloadingLocation_View", "UnloadingLocation")'"> Cancel</button>
+        <button class="btn btn-primary saveButton" title="Save" defaultenter="click" id="btnsave" ng-click="SaveUnLocation(@ViewBag.unlId)"> Save</button>
+    </div>
+</section>
+<section id="main-section">
+    <form id="UNLfrm" cv>
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required" title="Enter State Name - Location Name">Unloading Location</label>
+                                <input type="text" name="UnlctnName" maxlength="30" id="UnlctnName" class="form-control" title="Enter State Name - Location Name" cv-validations="notEmpty|noContainSpecialCharacters|minRange(3)|limitRange(30)"
+                                      cv-errormessage='"minRange": "*Must contain 3 to 30 characters","limitRange":"Maximum character limit is 30"' >
+                            </div>
+                        </div>
+
+                        <div class="col-md-8 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Description</label>
+                                <input type="text" name="UnlctnDescp" maxlength="50" id="UnlctnDescp" class="form-control" cv-validations="noContainSpecialCharacters|minRange(0)|limitRange(50)"
+                                        cv-errormessage='"minRange": "*Must contain 3 to 50 characters","limitRange":"Maximum character limit is 50"'>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12 col-12">
+                            <label class="switch-active">
+                                <input type="checkbox" class="switch-input" checked="checked" name="chkActive" id="chkActive">
+                                <span class="switch-label" data-on="Active" data-off="Inactive"></span>
+                                <span class="switch-handle switch2"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+  
+    <!--/row-->
+
+</section>
+<script type="text/javascript" src="~/Contents/Script/AngularController/UnloadingLocation/UnLocationCreate.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#UnlctnName").focus();
+        var table = $('#myTable').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+        var errorMessages = {
+            notEmpty: "*Required",
+            validWholeNumber: "*Invalid Number",
+            validEmail: "*Invalid Email Id",
+            isValidEmailID_After_atrate: "*Invalid Email Id",
+            validateWebsite: "Invalid website name",
+            noContainSpecialCharacters: "*No Special characters allowed"
+        };
+        var objValidationParameter = {
+            ErrorMessages: errorMessages,
+            EnableOnChangeValidation: true,
+            ShowErrorLabel: true,
+            AddErrorClass: true
+        };
+        cv_initializeValidator(objValidationParameter);
+
+        @if (ViewBag.UNLocationInfo != null)
+            {
+                var UNL = ViewBag.UNLocationInfo[0];
+                <text>
+        $("#btnsave").html('Update');
+        $("[name=UnlctnName]").val('@UNL.UnloadingLocation');
+        $("[name=UnlctnDescp]").val('@UNL.Description');
+
+        @if (@UNL.Active == 1)
+         {
+             <text>$("#chkActive").prop("checked", true);</text>
+         }
+         else
+         {
+             <text>$("#chkActive").prop("checked", false);</text>
+         }
+        </text>
+            }
+    });
+</script>
+<script>
+    $('input').keypress(function (e) {
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+</script>

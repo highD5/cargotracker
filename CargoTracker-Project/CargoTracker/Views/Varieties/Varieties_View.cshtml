@@ -1,0 +1,177 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Varites";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<section id="title-section">
+    Variety
+    <a data-toggle="tooltip" class="tip-right" title="" data-original-title="Using this screen you can View / Add / Edit the Shipper. Click + to add a new Shipper or click Edit to edit the User details.">
+        <i class="fa fa-question-circle"></i>
+    </a>
+    <div class="right-buttons">
+        <button class="default-icon btn-primary" title="Create Variety" onclick="location.href = '/Varieties/Varieties_Create'"> <i class="fa fa-plus-circle"></i> Add</button>
+        <button class="btn-primary default-icon" id="btnExport" title="Export to Excel" onclick="exportExcel();"> <i class="far fa-file-excel"></i> Export to Excel</button>
+    </div>
+</section>
+<section id="main-section">
+    <div class="container-fluid">
+        <div class="table-responsive">
+            <table id="myTable" class="table table-striped table-bordered table-hover shipper-table">
+                <thead>
+                    <tr>
+
+                        <th width="30%" class="text-left">Variety</th>
+                        <th width="55%" class="text-left">Description</th>
+                        <th width="10%"> Status</th>
+                        <th width="5%"></th>
+                        <th width="5%"></th>
+                    </tr>
+                </thead>
+                <tbody class="upper">
+                   @{
+                       if (ViewBag.VarietiesList != null)
+                       {
+                           foreach (var item in ViewBag.VarietiesList)
+                           {
+
+                            <tr vendorid="@item.varietyId">
+                                <td class="text-left">@item.varietyName</td>
+                                <td class="text-left">@item.Description</td>
+                                <td class="text-center">@item.Active</td>
+                                <td class="text-center"><a href="#" onclick="DeleteVar(@item.varietyId,$(this))"><svg class="svg-inline--fa fa-trash fa-w-14 text-danger" aria-hidden="true" focusable="false" data-prefix="fa" data-icon="trash" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" data-fa-i2svg=""><path fill="currentColor" d="M432 32H312l-9.4-18.7A24 24 0 0 0 281.1 0H166.8a23.72 23.72 0 0 0-21.4 13.3L136 32H16A16 16 0 0 0 0 48v32a16 16 0 0 0 16 16h416a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16zM53.2 467a48 48 0 0 0 47.9 45h245.8a48 48 0 0 0 47.9-45L416 128H32z"></path></svg><!-- <i class="fa fa-trash text-danger"></i> --></a></td>
+                                <td><a href="/Varieties/Varieties_Create?id=@item.varietyId" title="Edit"><i class="fa fa-edit"></i></a></td>
+                            </tr>
+                           }
+                       }
+                }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!--/row-->
+
+</section>
+
+<script>
+         $(document).ready(function() {
+            var table = $('#myTable').DataTable({
+               /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+                "scrollY": '58vh',
+                "scrollX": true,
+               'select': {
+                  'style': 'multi'
+               },
+               'order': [[1, 'asc']],
+         	  "bPaginate": true,
+             "bLengthChange": true,
+             "bFilter": true,
+             "bInfo": true,
+             "bAutoWidth": false
+            });
+
+         });
+</script>
+<script>
+
+    angular.module("Lms", []).controller("Ctrl", function ($scope, $http, $compile) {
+    });
+
+    function exportExcel() {
+        debugger;
+        $("#btnExport").attr('disabled', true);
+        $("#btnExport").html('Processing...');
+        var filter = $("input.form-control.form-control-sm").val();
+        var button = event.target, previousText = button.innerHTML;
+        var queryString = "filter=" + filter;
+        var rowElement = button.closest("tr");
+        $.ajax({
+            method: 'Post',
+            async: false,
+            url: '/Varieties/ExportToExcel',
+            data: queryString,
+        }).then(function (data) {
+            debugger;
+            if (data != "") {
+                downloadfile(data);
+                $("#btnExport").attr('disabled', false);
+                $("#btnExport").html('Export to Excel');
+            }
+            else {
+                $("#btnExport").attr('disabled', false);
+                $("#btnExport").html('Export to Excel');
+            }
+        });
+
+    }
+
+    function downloadfile(url) {
+        debugger;
+        var a = document.createElement("a");
+        a.href = url;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
+    function DeleteVar(varid,ele)
+    {
+        debugger;
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Brands of this varieties will also get deleted",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                debugger;
+                $.ajax({
+                    method: 'Post',
+                    async: false,
+                    url: '/Varieties/DeleteVar',
+                    data: {varid:varid},
+                }).then(function (data) {
+                    debugger;
+                    debugger;
+                    if (data.result == "1") {
+                        $("#myTable").DataTable().destroy();
+                        ele.closest('tr').remove();
+                        $("#myTable").DataTable().draw();
+                        Swal.fire(
+                   'Deleted!',
+                   'Variety deleted.',
+                   'success'
+                 )
+                        
+                    }
+                    else if (data.result == "-1") {
+                        Swal.fire(
+                   'Operaton Failed!',
+                   'There are open orders for this variety,please close the order then try again',
+                   'warning'
+                 )
+                      
+                    }
+                    else {
+                        Swal.fire(
+                   'Operaton Failed!',
+                   'Variety Not Deleted.',
+                   'error'
+                 )
+                    }
+                });
+
+
+
+
+
+            }
+        })
+    }
+
+   
+</script>

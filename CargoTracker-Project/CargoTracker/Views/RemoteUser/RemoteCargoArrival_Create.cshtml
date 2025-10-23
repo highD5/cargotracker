@@ -1,0 +1,581 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Arrival/Unloading";
+    Layout = "~/Views/Shared/_RemoteMasterLayout.cshtml";
+}
+@*<style type="text/css">
+        /* Flipping the video as it was not mirror view */
+        video {
+            -webkit-transform: scaleX(-1);
+            transform: scaleX(-1);
+            margin-top: 5px;
+        }
+
+        /* Flipping the canvas image as it was not mirror view */
+        #canvas {
+            -moz-transform: scaleX(-1);
+            -o-transform: scaleX(-1);
+            -webkit-transform: scaleX(-1);
+            transform: scaleX(-1);
+            filter: FlipH;
+            -ms-filter: "FlipH";
+        }
+
+    </style>*@
+<style>
+    .required:after {
+        content: " *";
+        color: red;
+    }
+</style>
+<section id="main-section">
+    <form id="RemoteCargoArrival" cv>
+        <div class="container-fluid">
+            <div class="">
+                <div class="">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label required">Shipper</label>
+                                <select class="form-control chzn-select active" name="ShipperId" id="ShipperId" cv-validations="notEmpty" cv-chosen="true" onchange="GetBrands();">
+                                    <option value="">Select Shipper</option>
+                                    @foreach (var ship in ViewBag.Shippers)
+                                    {
+                                        <option value="@ship.shipperId">@ship.ShipperName</option>
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="serviceBox form-group">
+                                <label for="label2" class="control-label required">Brands</label>
+                                <select class="form-control  chzn-select" name="BrandId" id="BrandId" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select Brand</option>
+                                    @foreach (var ship in ViewBag.Brands)
+                                    {
+                                        <option value="@ship.BrandId">@ship.BrandName</option>
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label required">Supplier </label>
+                                <input type="text" name="Supplier" id="Supplier" class="form-control floating-label_input" cv-validations="notEmpty|noContainSpecialCharacters|minRange(3)" cv-errormessage='"minRange": "*Must contain minimum 3 to 40 characters"' maxlength="40">
+
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label required">Unloading Location</label>
+                                <select class="form-control chzn-select" name="UnloadingLocationId" id="UnloadingLocationId" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select Unloading Location</option>
+                                    @foreach (var ship in ViewBag.UnloadingLocation)
+                                    {
+                                        <option value="@ship.UnloadinglocationId">@ship.Unloadinglocation</option>
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label required">Supplier Invoice No. </label>
+                                <input type="number" name="SupplierInvoiceNo" id="SupplierInvoiceNo" class="form-control floating-label_input" cv-validations="notEmpty|noContainSpecialCharacters|minRange(1)" cv-errormessage='"minRange": "*Must contain minimum 1 to 20 characters"' oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==20) return false;">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label">Origin</label>
+                                <select class="form-control chzn-select" name="OriginId" id="OriginId"  cv-chosen="true">
+                                    <option value="">Select Origin</option>
+                                    @foreach (var ship in ViewBag.Origin)
+                                    {
+                                        <option value="@ship.originId">@ship.Originname</option>
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        @*<div class="col-12">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label ">Collection(Rs.) </label>
+                                <input type="number" name="Collections" id="Collections" class="form-control floating-label_input"  cv-errormessage='"minRange": "*Must contain minimum 1 to 10 digits"' min="1" oninput="this.value = !!this.value >= 0 ? this.value : null" onKeyPress="if(this.value.length==10) return false;" />
+                            </div>
+                        </div>*@
+                        <div class="col-6">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label required">Bag Size (Kgs) </label>
+                                <input type="number" name="BagSize" id="BagSize" class="form-control floating-label_input" cv-validations="notEmpty|minRange(1)" cv-errormessage='"minRange": "*Must contain minimum 1 to 10 digits"' min="0" oninput="this.value = !!this.value  >= 0 ? this.value : null" onKeyPress="if(this.value.length==6) return false;">
+
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label required">No. of Bags </label>
+                                <input type="number" name="BagsCount" id="BagsCount" class="form-control floating-label_input" cv-validations="notEmpty|minRange(1)" cv-errormessage='"minRange": "*Must contain minimum 1 to 11 digits"' min="0" oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==11) return false;">
+
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label ">GROSS WT.(MTS)</label>
+                                <input type="number" name="GROSSWT" id="GROSSWT" step=".01" class="form-control floating-label_input" placeholder=""  cv-errormessage='"minRange": "*Must contain 1 to 11 characters"'  min="1" oninput="return noStartZero()" onKeyPress="if(this.value.length==11) return false;">
+
+                            </div>
+
+                        </div>
+                        <div class="col-6">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label ">TARE WT.(MTS)</label>
+                                <input type="number" name="TAREWT" id="TAREWT" sourceId="GROSSWT" class="form-control floating-label_input"  cv-errormessage='"minRange": "*Must contain 1 to 11 characters","validateDependingValue":"Value cannot be greater than GROSS WT"' onchange="OnWeightChng()" min="1" onKeyPress="if(this.value.length==11) return false;" oninput="return noStartZero()">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="serviceBox form-group">
+                                <label for="text" class="control-label required">NETT WT.(MTS)</label><br />
+                                <input type="number" name="NETWT" id="NETWT" sourceId="GROSSWT" class="form-control floating-label_input" cv-validations="notEmpty|minRange(1)" cv-errormessage='"minRange": "*Must contain 1 to 11 characters","validateDependingValue":"Value cannot be greater than GROSS WT"' onchange="OnWeightChng()" min="1" onKeyPress="if(this.value.length==11) return false;" oninput="return noStartZero()">
+                            </div>
+                        </div>
+                        @*<div class="col-6">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label">Driver Mobile No. </label>
+                                <input type="number" name="DriverPhoneNo" id="DriverPhoneNo" pattern="[0-9]*" inputmode="numeric" class="form-control floating-label_input" cv-errormessage='"minRange": "*Must contain minimum 10 digits"' min="0" oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==10) return false;">
+                            </div>
+                        </div>*@
+                        <div class="col-6">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label">Vehicle No. </label>
+                                <input type="text" name="VehicleNo" id="VehicleNo" class="form-control floating-label_input"  cv-errormessage='"minRange": "*Must contain minimum 5 to 10 characters"' maxlength="10" onkeypress="return blockSpecialChar(event)">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="serviceBox form-group">
+                                <label for="label" class="control-label">Remark </label>
+                                <input type="text" name="Remark" id="Remark" class="form-control floating-label_input" cv-errormessage='"minRange": "*Must contain minimum 5 to 10 characters"' maxlength="10" onkeypress="return blockSpecialChar(event)">
+                            </div>
+                        </div>
+
+                        @*Upload and capture section*@
+                        <div class="col-12">
+                            <div class="serviceBox blue ">
+                                <h3 class="title">Vehicle Photo</h3></lable>
+
+
+
+
+                                @if (ViewBag.IsMobile == "1")
+                                {
+                                    <div id="imagewrapper1"><image id="showimage1" preload="none" autoplay="autoplay" src="~/Contents/images/blank_img.jpg" width="100%" height="auto"></image></div>
+                                    <input type="file"
+                                           id="capture1"
+                                           accept="image/*"
+                                           capture
+                                           multiple
+                                           name="capture1"
+                                           style="display:none"
+                                           onchange="fileSelected1(this)" />
+
+                                           <div class="col-md-12 col-12  mobileBtn" style="margin-top:10px; margin-bottom:10px;">
+                                               <label class="upload-options">
+                                                    <span style="position:initial;">Upload Vehicle Photo</span>
+                                                    <input id="getgallery" type="file" class="image-upload" accept="image/*" />
+                                                </label>
+                                                <button type="button" class="btn btn-primary btn-lg file" value="Click Vehicle Photo" text-align:center" id="btnAttachment1" name="VehiclePhoto1" onclick="CaptureImg1()">Click Vehicle Photo</button>
+                                            </div>
+                                }
+                                else
+                                {
+                                    <div class="row">
+                                        <div class="col-md-6 col-6"><video id="video" playsinline autoplay></video></div>
+
+                                        <div class="col-md-6 col-6">
+                                            <canvas id="canvas" width="475" height="475"></canvas>
+                                            <div id="imagewrapper">
+                                                <image id="showimage" preload="none" autoplay="autoplay" src="#" width="100%" height="auto"></image>
+                                            </div>
+                                        </div>
+
+                                        <input type="file"
+                                               id="capture"
+                                               accept="image/*"
+                                               capture
+                                               multiple
+                                               name="capture"
+                                               style="display:none"
+                                               onchange="fileSelected(this)" />
+
+
+                                        <div class="col-md-12 col-12 uploadBtns" style="margin-top:10px; margin-bottom:10px;">
+                                            <button class="btn btn-primary" value="Upload Vehicle Photo" text-align:center" id="btnAttachment" name="VehiclePhoto" onclick="CaptureImg()">Upload Vehicle Photo</button>
+                                            <button class="btn btn-primary" id="btnCapture">Click Vehicle Photo</button>
+                                        </div>
+                                    </div>
+
+                                }
+                            </div>
+                        </div>
+
+
+
+                        <b style="padding-left:43%;padding-top:2%"><lable id="lblvalidate" style="color:red;"></lable></b>
+
+                        <div class="form-group text-center mt-4 col-12">
+                            @if (ViewBag.IsMobile == "1")
+                            {
+                                <button class="btn-primary btn btn-lg saveButton" title="Submit" id="btnsave" ng-click="SaveRemoteCargoArraival(@ViewBag.CargoArrivalId)">  Save</button>
+                            }
+                            else
+                            {
+
+                                <button class="btn-primary btn btn-lg saveButton" title="Submit" id="btnsave" ng-click="SaveRemoteCargoArraivalWebCam(@ViewBag.CargoArrivalId)">  Save</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+    <!--/row-->
+
+</section>
+<script src="~/Contents/Script/AngularController/RemoteCargoArraival/RemoteCargoArrivalCreate.js"></script>
+
+
+
+<script>
+
+</script>
+
+
+
+<script>
+    var isclick = 0;
+    var isUpload = 0;
+    $(function () {
+        $(".chzn-select").chosen({
+            width: "100%",
+            search_contains: true
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        debugger
+        //$('#ShipperId').focus();
+        $("#RemoteCargoArrival #ShipperId").focus();
+
+
+        var table = $('#myTable').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+        var errorMessages = {
+            notEmpty: "*Required",
+            validWholeNumber: "*Invalid Number",
+            validEmail: "*Invalid Email Id",
+            isValidEmailID_After_atrate: "*Invalid Email Id",
+            validateWebsite: "Invalid website name",
+            noContainSpecialCharacters: "*Special characters not allowed"
+        };
+        var objValidationParameter = {
+            ErrorMessages: errorMessages,
+            EnableOnChangeValidation: true,
+            ShowErrorLabel: true,
+            AddErrorClass: true
+        };
+        cv_initializeValidator(objValidationParameter);
+
+        @if(ViewBag.RemoteCargoArraivalInfo != null)
+              {
+                  var CargoArraival = ViewBag.RemoteCargoArraivalInfo[0];
+                <text>
+        isclick = 1;
+        $("#btnsave").html('Update');
+        //$("[name=ShipperId]").val('@CargoArraival.ShipperId');
+        $("[name=ShipperId]").chosen().val('@CargoArraival.ShipperId');
+        $("[name=ShipperId]").trigger("chosen:updated");
+        //$("[name=BrandId]").val('@CargoArraival.BrandId');
+        $("[name=BrandId]").chosen().val('@CargoArraival.BrandId');
+        $("[name=BrandId]").trigger("chosen:updated");
+        $("[name=Supplier]").val('@CargoArraival.Supplier');
+        //  $("[name=UnloadingLocationId]").val('@CargoArraival.UnloadingLocationId');
+        $("[name=UnloadingLocationId]").chosen().val('@CargoArraival.UnloadingLocationId');
+        $("[name=UnloadingLocationId]").trigger("chosen:updated");
+        $("[name=SupplierInvoiceNo]").val('@CargoArraival.SupplierInvoiceNo')
+        //  $("[name=OriginId]").val('@CargoArraival.OriginId');
+        $("[name=OriginId]").chosen().val('@CargoArraival.OriginId');
+        $("[name=OriginId]").trigger("chosen:updated");
+       @*// $("[name=Collections]").val('@CargoArraival.Collections');*@
+        $("[name=BagSize]").val('@CargoArraival.BagSize');
+        $("[name=BagsCount]").val('@CargoArraival.BagsCount');
+        $("[name=VehicleNo]").val('@CargoArraival.VehicleNo');
+        $("[name=GROSSWT]").val('@CargoArraival.GROSSWT');
+        $("[name=TAREWT]").val('@CargoArraival.TAREWT');
+        $("[name=NETWT]").val('@CargoArraival.NETWT');
+        $("[name=Remark]").val('@CargoArraival.Remark');
+        @if (ViewBag.IsMobile == "1")
+    {
+         <text>
+        $("#showimage1").attr("src", '@CargoArraival.ImgSrc');
+        </text>
+    }
+    else
+    {
+             <text>
+        var canvas = document.getElementById('canvas');
+        var ctx = canvas.getContext('2d');
+        var image = new Image();
+        image.width = 475;
+        image.height = 475;
+        image.onload = function () {
+            ctx.drawImage(image, 0, 0, image.width, image.height);
+        };
+        image.src = "@CargoArraival.ImgSrc";
+        </text>
+
+    }
+        @*$("#showimage").attr("src", '@CargoArraival.ImgSrc');*@
+        @*var canvas = document.getElementById("canvas");
+        var ctx = canvas.getContext("2d");
+
+        data = "@CargoArraival.ImgSrc";
+
+        img.src = URL.createObjectURL(event.target.files[0]);*@
+
+
+        </text>
+
+        }
+        else
+        { <text>
+        isclick = 0;
+        </text>
+        }
+
+    });
+
+    function OnWeightChng() {
+        debugger;
+        var GrossWt = $("#GROSSWT").val();
+        var TarWt = $("#TAREWT").val();
+        var RecWt = (GrossWt - TarWt).toFixed(2);
+        $("#NETWT").val(RecWt);
+    }
+
+</script>
+<script>
+    function GetBrands() {
+        debugger;
+        var shipperId = $("#ShipperId").val();
+        $.ajax({
+            method: 'Post',
+            url: '/RemoteUser/GetBrandNamesByShipper',
+            data: { shipperid: shipperId },
+        }).then(function (data) {
+            debugger;
+            var mySelect = $('#BrandId');
+            var chosenDivEle = mySelect.next();
+            if (chosenDivEle.hasClass("chosen-container"))
+                fn_hideErrorLabel(chosenDivEle[0]);
+            mySelect.chosen("destroy");
+            setTimeout(function () {
+                mySelect[0].innerHTML = "<option value='' selected>Select Brand</option>";
+                for (var i = 0; i < data.brandlist.length; i++) {
+                    debugger
+                    mySelect[0].innerHTML += "<option value='" + data.brandlist[i].BrandId + "'>" + data.brandlist[i].BrandName + "</option>";
+                    //mySelect.append($('<option></option>').val(data[i].BrandId).html(data[i].BrandName));
+                }
+
+                mySelect.chosen();
+            }, 100);
+
+        }
+        );
+    }
+</script>
+@*webcam code*@
+<script type="text/javascript">
+
+
+    @if (ViewBag.IsMobile!="1")
+    {
+        <text>
+    $(document).ready(function () {
+        debugger;
+        $("#imagewrapper").hide();
+
+
+        let input = document.getElementById('capture');
+
+        input.addEventListener('change', (ev) => {
+            console.dir(input.files[0]);
+            if (input.files[0].type.indexOf("image/") > -1) {
+                let img = document.getElementById('showimage');
+                img.src = window.URL.createObjectURL(input.files[0]);
+            }
+        })
+
+        var video = document.querySelector("#video");
+
+        // Basic settings for the video to get from Webcam
+        const constraints = {
+            audio: false,
+            video: {
+                width: 475, height: 475
+            }
+        };
+
+        // This condition will ask permission to user for Webcam access
+        if (navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia(constraints)
+                .then(function (stream) {
+                    video.srcObject = stream;
+                })
+                .catch(function (err0r) {
+                    console.log("Something went wrong!");
+                });
+        }
+
+        function stop(e) {
+            var stream = video.srcObject;
+            var tracks = stream.getTracks();
+
+            for (var i = 0; i < tracks.length; i++) {
+                var track = tracks[i];
+                track.stop();
+            }
+            video.srcObject = null;
+        }
+    });
+
+    // Below code to capture image from Video tag (Webcam streaming)
+    $("#btnCapture").click(function () {
+        debugger;
+        isclick = 1;
+        isUpload = 0;
+        $("#imagewrapper").hide(); $("#canvas").show();
+        $("#lblerr").html('');
+        var canvas = document.getElementById('canvas');
+        var context = canvas.getContext('2d');
+
+        // Capture the image into canvas from Webcam streaming Video element
+        context.drawImage(video, 0, 0);
+        return false;
+    });
+
+    </text>
+    }
+    else
+    {
+           <text>
+    $("#imagewrapper").show();
+    $("#canvas").hide();
+    let input1 = document.getElementById('capture1');
+
+    let Inpgallery = document.getElementById('getgallery');
+
+    input1.addEventListener('change', (ev) => {
+        console.dir(input1.files[0]);
+        if (input1.files[0].type.indexOf("image/") > -1) {
+            let img = document.getElementById('showimage1');
+            img.src = window.URL.createObjectURL(input1.files[0]);
+        }
+    })
+
+
+    Inpgallery.addEventListener('change', (ev) => {
+        isclick = 1;
+        isUpload = 1;
+        console.dir(Inpgallery.files[0]);
+        if (Inpgallery.files[0].type.indexOf("image/") > -1) {
+            let img = document.getElementById('showimage1');
+            img.src = window.URL.createObjectURL(Inpgallery.files[0]);
+        }
+    })
+    </text>
+    }
+
+
+</script>
+
+<script>
+
+
+
+    function CaptureImg() {
+        isclick = 1;
+        isUpload = 1;
+        $("#imagewrapper").show(); $("#canvas").hide();
+        $("#lblerr").html('');
+        document.getElementById('capture').click();
+    }
+
+    function fileSelected(input) {
+        document.getElementById('btnAttachment').value = "File: " + input.files[0].name
+    }
+
+    //for mobile view
+    function CaptureImg1() {
+        isclick = 1;
+        isUpload = 0;
+        $("#imagewrapper1").show();
+        $("#lblerr").html('');
+        document.getElementById('capture1').click();
+    }
+
+    function fileSelected1(input1) {
+        document.getElementById('btnAttachment1').value = "File: " + input1.files[0].name
+    }
+
+
+    function UploadGallery() {
+        isclick = 1;
+        isUpload = 1;
+        $("#imagewrapper1").show();
+        $("#lblerr").html('');
+        document.getElementById('getgallery').click();
+    }
+
+
+
+</script>
+
+
+<script>
+    $('input').keypress(function (e) {
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+</script>
+<script type="text/javascript">
+    function blockSpecialChar(e) {
+        var k = e.keyCode;
+        return ((k > 64 && k < 91) || (k > 96 && k < 123) || k == 8 || (k >= 48 && k <= 57));
+
+    }
+</script>
+
+<script>
+    $(document).ready(function () {
+        $('#VehicleNo').keyup(function () {
+            $(this).val($(this).val().toUpperCase());
+        });
+    });
+</script>

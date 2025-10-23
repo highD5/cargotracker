@@ -1,0 +1,36 @@
+﻿
+    <table id="myTable2" class="table table-striped table-bordered table-hover shipper-table text-left">
+        <thead>
+            <tr>
+                <th class="text-left">Shipper</th>
+                <th class="text-left">Brand</th>
+                <th>Total Required.(MTS)</th>
+                <th>Allocated.(MTS)</th>
+                <th>Pending.(MTS)</th>
+                <th>Avilable Qty.(MTS)</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody class="upper">
+            @{
+                if (ViewBag.AllocateList != null)
+                {
+                    foreach (var item in ViewBag.AllocateList)
+                    {
+                        <tr>
+                            <td class="text-left shipper">@item.shippername</td>
+                            <td class="text-left brand">@item.brandname</td>
+                            <td class="text-center total">@item.ReqQty</td>
+                            <td class="text-center allocated">@item.allocateQty</td>
+                            <td class="text-center balance">@item.balanceQty</td>
+                            <td class="text-center weight">@item.weight</td>
+                            <td><a href="#" data-toggle="modal" data-target="#editAllocation" onclick="GetPopup(event);"><i class="fa fa-edit"></i></a></td>
+                        </tr>
+                    }
+                }
+
+
+            }
+        </tbody>
+    </table>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding='UTF-8' ?>
+<root>
+    <Admin>
+      <RestrictedPage Controller="RemoteUser" Action="RemoteCargoArrival_View" />
+      <RestrictedPage Controller="RemoteUser" Action="RemoteCargoArrival_Create" />
+      <RestrictedPage Controller="RemoteUser" Action="RemoteCargoUnloading_View" />
+      <RestrictedPage Controller="RemoteUser" Action="RemoteCargoUnloading_Create" />
+      <RestrictedPage Controller="RemoteUser" Action="RemoteContainerStuffing_View" />
+      <RestrictedPage Controller="RemoteUser" Action="RemoteContainerStuffing_Create" />
+      <RestrictedPage Controller="Dashboard" Action="Remote_Index" />
+      <RestrictedPage Controller="Dashboard" Action="Customer_Index" />
+        
+    </Admin>
+    <Remote>
+      <RestrictedPage Controller="Allocation" Action="Allocation_View" />
+      <RestrictedPage Controller="Allocation" Action="Allocate_Create" />
+      <RestrictedPage Controller="Arrival" Action="Arrival_AdminView" />
+      <RestrictedPage Controller="Arrival" Action="Arrival_AdminCreate" />
+      <RestrictedPage Controller="Brands" Action="Brands_View" />
+      <RestrictedPage Controller="Brands" Action="Brands_Create" />
+      <RestrictedPage Controller="CustomerUpdate" Action="CustomerUpdate_View" />
+      <RestrictedPage Controller="Dashboard" Action="Admin_Index" />
+      <RestrictedPage Controller="Dashboard" Action="Customer_Index" />
+      <RestrictedPage Controller="Order" Action="Order_View" />
+      <RestrictedPage Controller="Order" Action="Order_Create" />
+      <RestrictedPage Controller="Shippers" Action="Shippers_View" />
+      <RestrictedPage Controller="Shippers" Action="Shippers_Create" />
+      <RestrictedPage Controller="ShippingLines" Action="ShippingLines_View" />
+      <RestrictedPage Controller="ShippingLines" Action="ShippingLines_Create" />
+      <RestrictedPage Controller="UnloadingLocation" Action="UnloadingLocation_View" />
+      <RestrictedPage Controller="UnloadingLocation" Action="UnloadingLocation_Create" />
+      <RestrictedPage Controller="Users" Action="Users_View" />
+      <RestrictedPage Controller="Varieties" Action="Varieties_View" />
+      <RestrictedPage Controller="Varieties" Action="Varieties_Create" />
+      <RestrictedPage Controller="Vendor" Action="Vendor_View" />
+      <RestrictedPage Controller="Vendor" Action="Vendor_Create" />
+    </Remote>
+  <Customer>
+    <RestrictedPage Controller="Allocation" Action="Allocation_View" />
+    <RestrictedPage Controller="Allocation" Action="Allocate_Create" />
+    <RestrictedPage Controller="Arrival" Action="Arrival_AdminView" />
+    <RestrictedPage Controller="Arrival" Action="Arrival_AdminCreate" />
+    <RestrictedPage Controller="Brands" Action="Brands_View" />
+    <RestrictedPage Controller="Brands" Action="Brands_Create" />
+    <RestrictedPage Controller="CustomerUpdate" Action="CustomerUpdate_View" />
+    <RestrictedPage Controller="Dashboard" Action="Admin_Index" />
+    <RestrictedPage Controller="Order" Action="Order_View" />
+    <RestrictedPage Controller="Order" Action="Order_Create" />
+    <RestrictedPage Controller="Shippers" Action="Shippers_View" />
+    <RestrictedPage Controller="Shippers" Action="Shippers_Create" />
+    <RestrictedPage Controller="ShippingLines" Action="ShippingLines_View" />
+    <RestrictedPage Controller="ShippingLines" Action="ShippingLines_Create" />
+    <RestrictedPage Controller="UnloadingLocation" Action="UnloadingLocation_View" />
+    <RestrictedPage Controller="UnloadingLocation" Action="UnloadingLocation_Create" />
+    <RestrictedPage Controller="Users" Action="Users_View" />
+    <RestrictedPage Controller="Varieties" Action="Varieties_View" />
+    <RestrictedPage Controller="Varieties" Action="Varieties_Create" />
+    <RestrictedPage Controller="Vendor" Action="Vendor_View" />
+    <RestrictedPage Controller="Vendor" Action="Vendor_Create" />
+    
+    <RestrictedPage Controller="RemoteUser" Action="RemoteCargoArrival_View" />
+    <RestrictedPage Controller="RemoteUser" Action="RemoteCargoArrival_Create" />
+    <RestrictedPage Controller="RemoteUser" Action="RemoteCargoUnloading_View" />
+    <RestrictedPage Controller="RemoteUser" Action="RemoteCargoUnloading_Create" />
+    <RestrictedPage Controller="RemoteUser" Action="RemoteContainerStuffing_View" />
+    <RestrictedPage Controller="RemoteUser" Action="RemoteContainerStuffing_Create" />
+    <RestrictedPage Controller="Dashboard" Action="Remote_Index" />
+  </Customer>
+</root>

@@ -1,0 +1,968 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Order";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+<style>
+    .disme {
+        pointer-events: none;
+    }
+
+    #lbltotalContainer {
+        cursor: pointer;
+    }
+    .datepicker-dropdown {        
+        z-index: 2000 !important;
+    }
+</style>
+<section id="title-section">
+    Create Order
+    <div class="right-buttons">
+        <button class="btn btn-outline-dark" title="Cancel" onclick="location.href='@Url.Action("Order_View", "Order")'"> Cancel</button>
+        <button class="btn btn-primary saveButton" title="Save" defaultenter="click" id="btnsave" ng-click="SaveOrder(@ViewBag.orderId)"> Save</button>
+    </div>
+</section>
+<section id="main-section">
+    <form id="frmorder" cv>
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label" id="refNo" name="refNo">Reference No.</label>
+
+                                <p id="refvalue">@ViewBag.NewOrderId</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Shipper Invoice No.</label>
+                                <input type="text" name="shipInvoiceNo" maxlength="30" id="shipInvoiceNo" class="form-control floating-label_input" cv-validations="minRange(0)|limitRange(30)"
+                                       cv-errormessage='"minRange": "*Must contain 0 to 30 characters","limitRange":"Maximum character limit is 30"'>
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Shipper Invoice Date</label>
+                                <input type="text" name="shipInvoiceDate" id="shipInvoiceDate" class="form-control date-picker hasDatepicker1" placeholder="Select Date..." cv-validations="">
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Shipper </label>
+                                <select class="form-control  chzn-select" name="ddlshipper" id="ddlshipper" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select</option>
+                                    @foreach (var ship in ViewBag.Shippers)
+                                    {
+                                        <option value="@ship.shipperId">@ship.ShipperName</option>
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Fumigation Company</label>
+                                <select class="form-control  chzn-select" name="ddlfumicompany" id="ddlfumicompany" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select</option>
+                                    @foreach (var item in ViewBag.FumigationComp)
+                                    {
+                                        <option value="@item.VendorId">@item.VendorName</option>
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Fumigation Type</label>
+                                <input type="text" name="FumigType" maxlength="30" id="FumigType" class="form-control" cv-validations="noContainSpecialCharacters|minRange(0)|limitRange(30)"
+                                       cv-errormessage='"minRange": "*Must contain 0 to 30 characters","limitRange":"Maximum character limit is 30"'>
+                                @*<select class="form-control  chzn-select" name="ddlfumiType" id="ddlfumiType" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select</option>
+                                    @foreach (var item in ViewBag.FumigationType)
+                                    {
+                                        <option value="@item.fumigationtypeId">@item.FumigationName</option>
+
+                                    }
+                                </select>*@
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Gel Supplier</label>
+                                <select class="form-control  chzn-select" name="ddlgelvendor" id="ddlgelvendor" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select</option>
+                                    @foreach (var item in ViewBag.GelSupplier)
+                                    {
+                                        <option value="@item.VendorId">@item.VendorName</option>
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Gel Packets</label>
+                                <input type="number" name="gelpacket" id="gelpacket" class="form-control" cv-validations="notEmpty|minRange(0)|maxLengthNumber(20)" cv-errormessage='"minRange": "*Must contain minimum 0 digits","maxLengthNumber": "*Gel Packets count cannot be greater then 20"' min="1" oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==2) return false;">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Surveyor</label>
+                                <select class="form-control  chzn-select" name="ddlsurveyor" id="ddlsurveyor" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select </option>
+                                    @foreach (var item in ViewBag.Surveyor)
+                                    {
+                                        <option value="@item.VendorId">@item.VendorName</option>
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label ">Shipping Bill No.</label>
+                                <input type="text" name="shipBillNo" maxlength="30" id="shipBillNo" class="form-control" cv-validations="noContainSpecialCharacters|minRange(0)|limitRange(30)"
+                                       cv-errormessage='"minRange": "*Must contain 0 to 30 characters","limitRange":"Maximum character limit is 30"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Shipping Bill Date</label>
+                                <input type="text" name="shipBillDate" id="shipBillDate" class="form-control date-picker hasDatepicker1" placeholder="Select Date..." cv-validations="">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">BL. No.</label>
+                                <input type="text" name="BLNO" maxlength="20" id="BLNO" class="form-control" cv-validations="noContainSpecialCharacters|minRange(0)|limitRange(20)" 
+                                       cv-errormessage='"minRange": "*Must contain minimum 3 digits","limitRange":"Maximum character limit is 20"'>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label ">Tax Invoice No.</label>
+                                <input type="text" name="taxinvNo" maxlength="20" id="taxinvNo" class="form-control" cv-validations="minRange(0)|limitRange(20)"
+                                       cv-errormessage='"minRange": "*Must contain 0 to 20 characters","limitRange":"Maximum character limit is 30"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Tax Invoice Date</label>
+                                <input type="text" name="taxInvDate" id="taxInvDate" class="form-control date-picker hasDatepicker1" placeholder="Select Date..." cv-validations="">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">POD</label>
+                                <input type="text" name="POD" id="POD" maxlength="30" class="form-control" cv-validations="notEmpty|noContainSpecialCharacters|minRange(3)|limitRange(30)"
+                                       cv-errormessage='"minRange": "*Must contain 3 to 30 characters","limitRange":"Maximum character limit is 30"'>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Bill of Supply No.</label>
+                                <input type="text" name="BLsuppNo" maxlength="20" id="BLsuppNo" class="form-control" cv-validations="minRange(0)|limitRange(20)"
+                                       cv-errormessage='"minRange": "*Must contain 0 to 20 characters","limitRange":"Maximum character limit is 20"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Bill of Supply Date</label>
+                                <input type="text" name="BOSDate" id="BOSDate" class="form-control date-picker hasDatepicker1" placeholder="Select Date..." cv-validations="">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-12 col-12">
+                            <div class="form-group">
+                                @*<div class="form-group">*@
+                                <label for="label" class="control-label">Planned Vessel Date</label>
+                                <input type="text" name="PVDate" id="PVDate" class="form-control date-picker hasDatepicker2" placeholder="Select Date..." cv-validations="">
+                            </div>
+                            @*<label for="label" class="control-label">Remarks</label>
+                                    <input type="text" name="orderRemark" maxlength="100" id="orderRemark" class="form-control " cv-validations="noContainSpecialCharacters|minRange(0)|limitRange(100)"
+                                           cv-errormessage='"minRange": "*Must contain 3 to 100 characters","limitRange":"Maximum character limit is 100"'>
+                                </div>*@
+                        </div>
+                        <div class="col-md-8 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Remarks</label>
+                                <input type="text" name="orderRemark" maxlength="100" id="orderRemark" class="form-control " cv-validations="minRange(0)|limitRange(100)"
+                                       cv-errormessage='"minRange": "*Must contain 3 to 100 characters","limitRange":"Maximum character limit is 100"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Invoice Status</label>
+                                <div class="tri-state-toggle">
+
+                                    <button class="tri-state-toggle-button" id="toggle-button1">
+                                        Open
+                                    </button>
+
+                                    <button class="tri-state-toggle-button" id="toggle-button2">
+                                        Close
+                                    </button>
+
+                                    <button class="tri-state-toggle-button" id="toggle-button3">
+                                        Disable
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                        @*<div class="col-md-4 col-sm-6 col-12">
+                                <div class="form-group">
+                                    <label for="label" class="control-label">Planned Vessel Date</label>
+                                    <input type="text" name="PVDate" id="PVDate" class="form-control date-picker hasDatepicker1" placeholder="Select Date..." cv-validations="">
+                                </div>
+                            </div>*@
+
+
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </form>
+
+
+
+    <!--/row-->
+
+</section>
+<br />
+<section>
+    <div class="container-fluid">
+
+        <div class="card">
+
+            <div class="card-box">
+                <button class="btn btn-primary  float-right mb-2 mt-2 mr-2" title="Add Brand Details" data-toggle="modal" data-target="#addBrandDetails" disabled id="btnAdd" onclick="clearBrandDetails();fn_hideAllErrorLabel($('[cv-validations]'));" data-backdrop="static" data-keyboard="false"> Add</button>
+                <div class="table-responsive">
+
+                    <table id="myTable" class="table table-striped table-bordered table-hover shipper-table">
+                        <thead>
+                            <tr>
+
+
+                                <th width="15%" class="text-left">Variety</th>
+                                <th width="20%" class="text-left">Brand</th>
+                                <th width="20%"> Per Bag Qty. (KG)</th>
+
+                                <th width="10%">Order Qty. (MTS)</th>
+
+                                <th width="10%"> Bags</th>
+
+                                <th width="10%"> Container</th>
+
+                                <th width="10%"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="upper">
+                            @{
+                                if (ViewBag.OrderBrandInfo != null)
+                                {
+                                    foreach (var item in ViewBag.OrderBrandInfo)
+                                    {
+                                        <tr orderbrandid="@item.OrderBrandsId">
+
+                                            <td class="text-left">@item.VarietyName</td>
+                                            <td class="text-left">@item.BrandName</td>
+                                            <td>@item.PerBagQty</td>
+                                            <td>@item.OrderQty</td>
+                                            <td>@item.AllocatedQty</td>
+                                            <td><a href="#" data-toggle="modal" data-target="#containerCount" title="Edit Brand Wise Container" ng-click="GetBrandwiseContainer(@item.OrderBrandsId)" data-backdrop="static" data-keyboard="false">@item.ContainerCount</a></td>
+                                            <td><a href="#" data-toggle="modal" title="Edit" data-target="#addBrandDetails" title="Edit Brand Details" ng-click="EditOrderBrand(@item.OrderBrandsId,@item.orderid,@item.shippername)"><i class="fa fa-edit"></i></a> || <a href="#" class="deleteButton" title="Delete" ng-click="showConfirmBox(@item.OrderBrandsId)"><i class="fa fa-trash"></i></a></td>
+
+
+                                        </tr>
+                                    }
+                                }
+                            }
+
+                        </tbody>
+                        <tfoot>
+                            <tr style="background-color:#eee;">
+                                <td style="color:#0772bd; font-weight:700;" class="text-left">Total</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <a title="Edit container Details" style="color:#0772bd; font-weight:700;" ng-click="AddRow(@ViewBag.IsUpdate)"><label id="lbltotalContainer">@ViewBag.TotalContainer</label></a>
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div
+</section>
+
+
+<div class="modal fade show" id="addBrandDetails" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Brand Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+            </div>
+            <div class="modal-body">
+                <div id="divUserMaster2" class="row" cv>
+                    <div class="col-md-6">
+                        <label for="label" class="control-label">Variety</label>
+                        <select class="form-control  chzn-select" name="ddlvariety" id="ddlvariety" onchange="getbrands()" cv-validations="notEmpty" cv-chosen="true">
+                            <option value="">Select</option>
+                            @foreach (var item in ViewBag.Variety)
+                            {
+                                <option value="@item.varietyId">@item.varietyName</option>
+
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+
+                            <label for="label2" class="control-label"> Brand </label>
+                            <select class="form-control  chzn-select" name="ddlbrand" id="ddlbrand" cv-validations="notEmpty" cv-chosen="true">
+                                <option selected>Select </option>
+                                @foreach (var item in ViewBag.Brands)
+                                {
+                                    <option value="@item.BrandId">@item.BrandName</option>
+
+                                }
+                            </select>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="label" class="control-label">Per Bag Qty. (KG)</label>
+                            <input type="number" name="perbag" id="perbag" class="form-control" cv-validations="notEmpty"  onKeyPress="if(this.value.length==6) return false;">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="label" class="control-label">Order Qty. (MTS)</label>
+                            <input type="number" name="orderqty" id="orderqty" class="form-control" cv-validations="notEmpty" onKeyPress="if(this.value.length==5) return false;">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="label" class="control-label">Bags</label><br />
+                            <label for="label" class="control-label" id="lblbags">0</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="label" class="control-label">Container</label>
+                            <input type="number" name="containerCountT" id="containerCountT" class="form-control" cv-validations="notEmpty|maxLengthNumber(200)"  cv-errormessage='"maxLengthNumber": "*Total container counts should be less then 200"'>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <!--======================================================-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary " defaultenter="click"  id="btnsaveBrand" ng-click="SaveBrandDetasils()">Save </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="totalcontainer" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog container-detail-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"> Container Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+            </div>
+            <div class="modal-body container-details-body">
+
+                @if (@ViewBag.orderInfo != null)
+                {
+                    <div class="row container-form">
+                        <div class="col-md-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <h6>Reference No. </h6>
+                                <label id="lblRefNo">@ViewBag.orderInfo[0].orderId</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <h6>Invoice </h6>
+                                <label id="lblInvoice">@ViewBag.orderInfo[0].ShipperInvoiceNo</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2 col-sm-6 col-12 ">
+                            <div class="form-group">
+                                <h6>Shipper</h6>
+                                <label id="lblshipperName">@ViewBag.orderInfo[0].ShipName</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12 text-right">
+                            <div class="form-group">
+                                <h6>Shipping Line </h6>
+                                <label id="lblshipperName"></label>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="row container-form" >
+                        <div class="col-md-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <h6>Reference No. </h6>
+                                <label id="lblRefNo"></label>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 col-12">
+                            <div class="form-group">
+                                <h6>Invoice </h6>
+                                <label id="lblInvoice"></label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2 col-sm-6 col-12 ">
+                            <div class="form-group">
+                                <h6>Shipper</h6>
+                                <label id="lblshipperName"></label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12 text-right">
+                            <div class="form-group">
+                                <h6>Shipping Line </h6>
+                                <label id="lblshipperName"></label>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+
+
+                <div class="table-responsive">
+                    <table id="myTable2" class="table container-table shipper-table">
+                        <thead>
+                            <tr>
+                                <th class="text-left" width="20%">Container </th>
+                                @*<th width="30%">Container Alloted Date</th>*@
+                                <th width="20%">Liner Seal</th>
+                                <th width="20%">Custom Seal</th>
+                                <th width="30%">Container Alloted Date</th>
+                                <th width="10%"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                               
+                            }
+                           
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!--======================================================-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary " defaultenter="click" id="btnsaveOrderContainer" ng-click="SaveOrderContainer()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="containerCount" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg container-detail-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Brand Wise Container</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+            </div>
+            <div class="modal-body container-details-body">
+                <div class="row container-form">
+                    <div class="col-md-2 col-sm-6 col-12">
+                        <div class="form-group">
+                            <h6>Brand </h6>
+                            <label id="lblbrandName"></label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 col-12">
+                        <div class="form-group">
+                            <h6>Per Bag Qty. (KG) </h6>
+                            <label id="lblperbagKG"></label>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 col-12">
+                        <div class="form-group">
+                            <h6>Order Qty. (MTS)</h6>
+                            <label id="lblorderQtyMTS"></label>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-12">
+                        <div class="form-group">
+                            <h6>Total Bags</h6>
+                            <label id="lbltotalbags"></label>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-sm-6 col-12 ">
+                        <div class="form-group">
+                            <h6>Containers </h6>
+                            <label id="lblbrandcontainer"></label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="colors-alloc">
+                            <li><span class="not-all"></span> Not Allocate</li>
+                            <li><span class="alloc"></span>  Allocated</li>
+                            <li><span class="mul-all"></span> Multiple Allocation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table id="myTable3" class="table container-table brand-container shipper-table">
+                        <thead>
+                            <tr>
+
+                                <th class="text-left" width="10%"> </th>
+                                <th class="text-left" width="20%">Container</th>
+
+                                <th width="5%" class="text-left">Bags</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!--======================================================-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary " defaultenter="click"  id="btnsavebranwiseContainer" ng-click="SavebranwiseContainer()">Save </button>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="hdnRefNo" data-value="@Session["hdnRefNo"]" />
+<input type="hidden" id="hdnInvcNo" data-value="@Session["hdnInvcNo"]" />
+<input type="hidden" id="hdnShipperName" data-value="@Session["hdnShipperName"]" />
+<script type="text/javascript" src="~/Contents/Script/AngularController/Order/OrderCreate.js"></script>
+<script>
+    document.getElementById("orderqty").addEventListener("keyup", pressHandler1);
+
+
+    function pressHandler1(e) {
+        debugger;
+        var perbgKg = $("#perbag").val();
+        var orderMTS = $("#orderqty").val();
+
+        var res = (orderMTS * 1000) / perbgKg;
+
+        $("#lblbags").html(Math.round(res));
+    }
+
+
+    function getbrands() {
+        debugger;
+        varietyId = $("#ddlvariety").val();
+        $.ajax({
+            method: 'Post',
+            url: '/Order/getbrands',
+            data: { varietyId: varietyId },
+        }).then(function (data) {
+            debugger;
+            //  $('#ddlbrand').val('').trigger('chosen:updated');
+            var mySelect = $('#ddlbrand');
+            mySelect.chosen("destroy");
+            setTimeout(function () {
+                mySelect[0].innerHTML = "<option value='' selected>Select</option>";
+                for (var i = 0; i < data.length; i++) {
+                    mySelect[0].innerHTML += "<option value='" + data[i].BrandId + "'>" + data[i].BrandName + "</option>";
+                    //mySelect.append($('<option></option>').val(data[i].BrandId).html(data[i].BrandName));
+                }
+
+                mySelect.chosen();
+            }, 100);
+        }
+        );
+    }
+</script>
+<script>
+    var InvoiceStatus = 1;
+    var table; var table2; var table3;
+    $(document).ready(function () {
+        $("#shipInvoiceNo").focus();
+        table = $('#myTable').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+        var errorMessages = {
+            notEmpty: "*Required",
+            validWholeNumber: "*Invalid Number",
+            validEmail: "*Invalid Email Id",
+            isValidEmailID_After_atrate: "*Invalid Email Id",
+            validateWebsite: "Invalid website name",
+            noContainSpecialCharacters: "*No Special characters allowed"
+        };
+        var objValidationParameter = {
+            ErrorMessages: errorMessages,
+            EnableOnChangeValidation: true,
+            ShowErrorLabel: true,
+            AddErrorClass: true
+        };
+        cv_initializeValidator(objValidationParameter);
+
+        @if (ViewBag.OrderInfo != null)
+            {
+                var order = ViewBag.OrderInfo[0];
+                <text>
+        debugger
+
+
+
+        $("#btnAdd").attr('disabled', false);
+        $("#btnsavebranwiseContainer").html('Update');
+        $("#btnsave").html('Update');
+        $("[name=shipInvoiceNo]").val('@order.ShipperInvoiceNo');
+
+        @if(Convert.ToDateTime(order.ShipperInvoice).Year > 1)
+         {
+             <text>
+        $("[name=shipInvoiceDate]").val('@order.ShipperInvoice');
+        </text>
+         }
+
+
+        $("[name=gelpacket]").val('@order.GelPackets');
+        $("[name=shipBillNo]").val('@order.ShippingBillNo');
+
+        @if(Convert.ToDateTime(order.ShippingBill).Year > 1)
+         {
+             <text>
+        $("[name=shipBillDate]").val('@order.ShippingBill');
+        </text>
+         }
+
+        @*$("[name=shipBillDate]").val(@order.ShippingBill == null ? "" : '@order.ShippingBill');*@
+
+
+
+
+
+        $("[name=BLNO]").val('@order.BLNo');
+        $("[name=POD]").val('@order.POD');
+
+        $("[name=taxinvNo]").val('@order.taxInvNo');
+        @if(Convert.ToDateTime(order.taxInvDate).Year > 1)
+        {
+            <text>
+        $("[name=taxInvDate]").val('@order.taxInvDate');
+        </text>
+        }
+
+        $("[name=BLsuppNo]").val('@order.BillSuppNo');
+        @if(Convert.ToDateTime(order.BillSuppDate).Year > 1)
+        {
+            <text>
+        $("[name=BOSDate]").val('@order.BillSuppDate');
+        </text>
+        }
+        @if(Convert.ToDateTime(order.PlanVesselDate).Year > 1)
+        {
+            <text>
+        $("[name=PVDate]").val('@order.PlanVesselDate');
+        </text>
+        }
+
+
+        $("[name=orderRemark]").val('@order.Remarks');
+
+        if (@order.InvoiceStatus == 1) {
+            $("#toggle-button1").addClass("active");
+            InvoiceStatus = 1;
+        }
+        else if (@order.InvoiceStatus == 2) {
+            $("#toggle-button2").addClass("active");
+            InvoiceStatus = 2;
+        }
+        else {
+            $("#toggle-button3").addClass("active");
+            InvoiceStatus = 3;
+        }
+        $("[name=FumigType]").val('@order.Fumigationtype');
+        setTimeout(function () {
+            debugger;
+            $("[name=ddlshipper]").chosen().val('@order.shipperName');
+            $("[name=ddlfumicompany]").chosen().val('@order.FumigationCompany');
+            //$("[name=ddlfumiType]").chosen().val('@order.Fumigationtype');
+            $("[name=ddlgelvendor]").chosen().val('@order.Gelsupplier');
+            $("[name=ddlsurveyor]").chosen().val('@order.Surveyor');
+            $("[name=ddlshipper]").trigger("chosen:updated");
+            $("[name=ddlfumicompany]").trigger("chosen:updated");
+            $("[name=ddlfumiType]").trigger("chosen:updated");
+            $("[name=ddlgelvendor]").trigger("chosen:updated");
+            $("[name=ddlsurveyor]").trigger("chosen:updated");
+            stopChangeEvent = false;
+        }, 2000);
+
+        </text>
+            }
+
+
+
+    });
+</script>
+
+<script>
+    $(document).ready(function() {
+        table2 = $('#myTable2').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": false,
+            "bLengthChange": false,
+            "bFilter": false,
+            "bInfo": false,
+            "bAutoWidth": false
+        });
+        table3 = $('#myTable3').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": false,
+            "bLengthChange": false,
+            "bFilter": false,
+            "bInfo": false,
+            "bAutoWidth": false
+        });
+    });
+</script>
+<script type="text/javascript">
+    $(function() {
+        $(".chzn-select").chosen({
+            width: "100%",
+            search_contains: true
+        });
+    });
+</script>
+
+<script>
+    $('.multi-field-wrapper').each(function() {
+        var $wrapper = $('.multi-fields', this);
+        $(".add-field", $(this)).click(function(e) {
+            $('.multi-field:first-child', $wrapper).clone(true).appendTo($wrapper).find('input').val('').focus();
+        });
+        $('.multi-field .remove-field', $wrapper).click(function() {
+            if ($('.multi-field', $wrapper).length > 1)
+                $(this).parent('.multi-field').remove();
+        });
+    });
+</script>
+<script>
+    $(document).ready(function(){
+
+       $('.hasDatepicker').datepicker({
+            format: 'dd-M-yyyy',
+            todayHighlight: true,
+            startDate: '-3m',
+            endDate: '+0d'
+        });
+
+        $('.hasDatepicker1').datepicker({
+            format: 'dd-M-yyyy',
+            todayHighlight: true,
+            startDate: '-3m',
+            endDate: '+0d'
+        });
+        $('.hasDatepicker2').datepicker({
+            format: 'dd-M-yyyy',
+            todayHighlight: true,
+            startDate: '-3m',
+            endDate: '+30d'
+        });
+
+      
+    });
+
+    $('body').on('focus',".hasDatepicker", function(){
+        $(this).datepicker({
+            format: 'dd-M-yyyy'
+        });
+    });
+</script>
+<script>
+    //tri toggle switch
+    $(document).ready(function(){
+        @if (ViewBag.OrderInfo == null)
+         {
+             <text>
+        $("#toggle-button1").addClass("active");
+
+
+        </text>
+
+         }
+        $(".tri-state-toggle-button").click(function(){
+            $(".tri-state-toggle-button").removeClass("active");
+            var id = $(this).attr('id');
+            $("#" + id).addClass("active");
+        });
+        $("#toggle-button1").click(function() {
+            debugger;
+            InvoiceStatus = 1; //open
+        });
+
+        $("#toggle-button2").click(function() {
+            debugger;
+            InvoiceStatus = 2;//closed
+        });
+
+        $("#toggle-button3").click(function() {
+            debugger;
+            InvoiceStatus = 3;//disabled
+        });
+
+
+        //$('#shipInvoiceDate').datepicker('setDate', new Date('01/15/2020'));
+        //    $('#shipInvoiceDate').datepicker('setDate', new Date('12-Oct-2020'));
+
+
+    });
+
+
+
+</script>
+
+<script>
+    $(document).on("keypress","input",function (e) {
+        debugger;
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+</script>
+<script>
+    $(document).ready(function(){
+        debugger;
+
+        $(document).on("change",".chkme", function(e) {
+            debugger;
+            var totalbags=$("#lbltotalbags").html();
+            //    var totcontainer=$("#lbltotalContainer").html();
+            var totcontainer=$("#lblbrandcontainer").html();
+            var bagInp=e.target.closest("tr").children[2].querySelector("input");
+            if(this.checked) {
+                var val=Math.round(totalbags/totcontainer);
+                var sum = 0;
+                var totcontainer=$("#lblbrandcontainer").html();
+                document.querySelectorAll("#myTable3 tbody tr td:last-child input").forEach(inp =>
+                {
+                    if(inp.value) sum += +inp.value
+                });
+                if(sum + val <= totalbags)
+                    bagInp.value=val;
+                else
+                {
+                    this.checked = false;
+                    //bagInp.value=totalbags - sum;
+                }
+            }
+            else
+            {
+                bagInp.value="";
+            }
+        });
+        $(document).on("keyup","#myTable3 tbody tr td:last-child input", function(e) {
+            var input = e.target, sum = 0;
+            var totalbags=$("#lbltotalbags").html();
+
+            document.querySelectorAll("#myTable3 tbody tr td:last-child input").forEach(inp =>
+            {
+                //if(inp != input)
+                if(inp.value) sum += +inp.value
+            });
+            //var value = input.value;
+            if(sum > totalbags)
+            {
+               // input.value = "";
+                fn_showErrorLabel(input, "Total counts of the bags should be less then or equal to total bags ");
+                return false;
+            }
+            else
+                fn_hideErrorLabel(input);
+        });
+
+        $(document).on("keyup","#myTable tbody tr td:last-child input, #containerCountT", function(e) {
+            var input = e.target, sum = 0;
+           // validateContainerCount();
+        });
+    });
+    function validateContainerCount()
+    {
+        debugger;
+        var input = $("#containerCountT")[0];
+        var Containercount= +input.value;
+        var res = true;
+        if(Containercount == 0)
+            input.value = "";
+        //var value = input.value;
+        else if(200 < Containercount)
+        {
+            // input.value = "";
+            fn_showErrorLabel(input, "Total container counts should be less then 200");
+            input.focus();
+            res = false;
+        }
+        else
+            fn_hideErrorLabel(input);
+        return res;
+    }
+    var arrAllBrands = [];
+    
+    @foreach (var item in ViewBag.Brands)
+    {
+        <text>
+    arrAllBrands.push({ value: '@item.BrandId', text: '@item.BrandName' });
+    </text>
+    }
+</script>

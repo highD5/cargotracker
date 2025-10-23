@@ -1,0 +1,178 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Vendor";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<section id="title-section">
+    Vendor
+    <div class="right-buttons">
+        <button class="btn btn-outline-dark" title="Cancel" onclick="location.href='@Url.Action("Vendor_View", "Vendor")'"> Cancel</button>
+        <button class="btn btn-primary saveButton" title="Save" defaultenter="click" ng-click="SaveVendor(@ViewBag.vendorid)" id="btnsave"> Save</button>
+    </div>
+</section>
+<section id="main-section">
+    <form id="vendorform" cv>
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Vendor Type</label>
+                                <select class="form-control  chzn-select" id="VendorType" name="VendorType" cv-validations="notEmpty" cv-chosen="true">
+                                    <option selected="" value="">Select</option>
+                                    @foreach (var type in ViewBag.VendorType)
+                                    {
+                                        <option value="@type.VendorTypeID">@type.VendorName</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Vendor Name</label>
+                                <input type="text" id="vendorName" maxlength="30"  name="vendorName" class="form-control" cv-validations="notEmpty|minRange(3)|limitRange(30)">
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Address</label>
+                                <input type="text" id="Address" name="Address"  maxlength="100" class="form-control" cv-validations="notEmpty|minRange(3)|limitRange(100)" >
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Phone</label>
+                                <div class="">
+                                    <select class="form-control col-md-2 col-sm-2 col-3 float-left" name="ddlPhonecode" id="ddlPhonecode">
+                                        <option value="">Select...</option>
+                                        @foreach (var contactcode in ViewBag.Countries)
+                                        {
+                             <option value="@contactcode.PhoneCode" @(contactcode.CountryId == 101 ? "selected" : "")>@contactcode.PhoneCode</option>
+                                        }
+                                    </select>
+                                    <input type="number" name="vendorMobile" id="vendorMobile" class="form-control floating-label_input col-md-10 col-sm-10 col-9" cv-validations="notEmpty|minRange(10)" cv-errormessage='"minRange": "*Must contain minimum 10 digits"' min="1" oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==10) return false;">
+                                   
+                                </div>
+
+                                @*<input type="number" maxlength="10" class="form-control" id="contactMobile" coloumname="Com_mobileNo" name="contactMobile" cv-validations="notEmpty|validWholeNumber|minRange(9)|limitRange(10)"
+                                       cv-errormessage='"validAlphabet": "*Invalid name", "minRange": "*Must contain 10  digits","limitRange":"Maximum digit limit is 10"' cv-customerrorlabelid="errormobile" cv-usevisibility="true">
+                                <label id="errormobile" class="errorLabel" style="width: 100%;visibility: hidden;"></label>*@
+                               
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Email</label>
+                                <input type="email" id="Email" name="Email" maxlength="30" class="form-control" cv-validations="isValidEmailID_After_atrate|notEmpty|minRange(3)|limitRange(30)" >
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12 col-12">
+                            <label class="switch-active">
+                                <input type="checkbox" class="switch-input" id="chkactive" name="chkactive" checked="checked">
+                                <span class="switch-label" data-on="Active" data-off="Inactive"></span>
+                                <span class="switch-handle switch2"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </form>
+    
+    <!--/row-->
+
+</section>
+<script type="text/javascript" src="~/Contents/Script/AngularController/Vendor/CreateVendor.js"></script>
+<script type="text/javascript">
+$(function() {
+    $(".chzn-select").chosen({
+        width: "100%",
+        search_contains: true
+  });
+});
+</script>
+<script>
+    $(document).ready(function () {
+        $("#vendorName").focus();
+        var table = $('#myTable').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+
+        var errorMessages = {
+            notEmpty: "*Required",
+            validWholeNumber: "*Invalid Number",
+            validEmail: "*Invalid Email Id",
+            isValidEmailID_After_atrate: "*Invalid Email Id",
+            validateWebsite: "Invalid website name",
+            noContainSpecialCharacters: "*No Special characters allowed",
+            minRange: "*Must contain 3 to 20 characters",
+            limitRange:"Maximum character limit is 20"
+        };
+        var objValidationParameter = {
+            ErrorMessages: errorMessages,
+            EnableOnChangeValidation: true,
+            ShowErrorLabel: true,
+            AddErrorClass: true
+        };
+        cv_initializeValidator(objValidationParameter);
+
+        @if(ViewBag.VendorInfo!=null)
+             {
+                 var vendor = ViewBag.VendorInfo[0];
+                 <text>
+        $("#btnsave").html('Update');
+        $("[name=Email]").val('@vendor.email');
+        $("[name=vendorMobile]").val('@vendor.phone');
+        $("[name=Address]").val('@vendor.vendorAddress');
+        $("[name=vendorName]").val('@vendor.vendorName');
+        $("[name=ddlPhonecode]").val('@vendor.phonecode')
+            $("[name=VendorType]").chosen().val('@vendor.VendorTypeID');
+            $("[name=VendorType]").trigger("chosen:updated");
+
+
+       
+
+         @if (@vendor.Active == 1)
+         {
+             <text>$("#chkactive").prop("checked", true);</text>
+         }
+         else
+         {
+             <text>$("#chkactive").prop("checked", false);</text>
+         }
+
+        </text>
+
+             }
+
+    });
+</script>
+
+<script>
+    $('input').keypress(function (e) {
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+</script>

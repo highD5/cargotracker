@@ -1,0 +1,424 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Cargo Arrival</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+
+    <!--Datatable css-->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/dataTables.checkboxes.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" rel="stylesheet" />
+    <link href="~/Contents/Style/MainStyle/chosen.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/css/bootstrap-datepicker3.min.css">
+    <link href="~/Contents/Style/MainStyle/jquery.tagit.css" rel="stylesheet" type="text/css">
+    <link href="~/Contents/Style/MainStyle/tagit.ui-zendesk.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/style.css">
+    <link rel="stylesheet" href="~/Contents/Style/MainStyle/custom.css">
+
+
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"
+            integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+            crossorigin="anonymous"></script>
+    <script type="text/javascript" src="~/Contents/Script/MainScript/jquery-ui.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap4.min.js"></script>
+    <script defer src="https://use.fontawesome.com/releases/v5.7.2/js/all.js" integrity="sha384-0pzryjIRos8mFBWMzSSZApWtPl/5++eIfzYmTgBBmXYdhvxPc+XcFEk+zJwDgWbP" crossorigin="anonymous"></script>
+    <script src="~/Contents/Script/MainScript/global.js"></script><!--Bootstarp Datepicker files-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.8.0/js/bootstrap-datepicker.js"></script>
+    <!--Tagit files-->
+    <script src="~/Contents/Script/MainScript/tag-it.js" type="text/javascript" charset="utf-8"></script>
+
+    <script type="text/javascript" src="~/Contents/Script/CommonValidations.js"></script>
+    <script type="text/javascript" src="~/Contents/Script/CommonMethods.js"></script>
+    <script type="text/javascript" src="~/Contents/Script/CustomAlert.js"></script>
+
+
+
+    <script src="@Url.Content("~/Contents/Script/MainScript/angular.js")"></script>
+    <style>
+.center {
+    position:absolute;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width:400px;
+    background:white;
+    border-radius: 10px;
+}
+
+.center h1 {
+    text-align: center;
+    padding: 0 0 20px 0;
+    border-bottom: 1px solid silver;
+}
+
+.center form {
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+form .txt_field {
+    position:relative;
+    border-bottom: 2px solid #adadad;
+    margin: 20px 0 -2px 0;
+}
+
+form .txt_field input, select{
+    width:100%;
+    padding: 0 3px;
+    height:40px;
+    font-size: 16px;
+    border:none;
+    background:none;
+    outline:none;
+}
+form .txt_field input select
+{
+
+	border-bottom: 2px solid #2691d9 !important;
+
+}
+.txt_field label{
+    position:absolute;
+    top:50%;
+    left:5px;
+    color: #adadad;
+    transform: translateY(-50%);
+    font-size:16px;
+    pointer-events: none;
+    transition: .5s;
+}
+
+.txt_field span::before{
+    content:'';
+    position:absolute;
+    top: 40px;
+    left:0;
+    width:0%;
+    height:2px;
+    <!-- background: #2691d9; -->
+    transition: .5s;
+}
+
+.txt_field input:focus ~ label,
+.txt_field input:valid ~ label {
+    top:-11px;
+    color: #2691d9;
+}
+
+.txt_field input:focus ~ span::before,
+.txt_field input:valid ~ span::before{
+    width:100%;
+}
+
+.pass{
+    margin: -5px 0 20px 5px;
+    color: #a6a6a6;
+    cursor:pointer;
+}
+
+.pass:hover{
+    text-decoration: underline;
+}
+
+form button {
+    width:100%;
+    height:50px;
+    background:#2691d9;
+    border:1px solid;
+    border-radius: 25px;
+    font-size:18px;
+    color: #e9f4fb;
+    font-weight:700;
+    cursor:pointer;
+    outline:none;
+}
+
+form button:hover {
+    border-color:#2691d9;
+    transition: .5s;
+}
+
+.signup_link{
+    margin: 30px 0;
+   }
+   body.loginPage {
+    padding-top: 90px;
+    background: url(../Contents/images/cargo-unloading-bg.jpg) no-repeat center center fixed !important;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    -moz-background-size: cover !important;
+    -o-background-size: cover !important;
+    background-size: cover !important;
+    background-color: #464646;
+}
+button:focus {
+
+    outline: none;
+}
+
+    </style>
+
+</head>
+
+<body class="loginPage">
+    <nav class="navbar navbar-expand-md navbar-light bg-white flex-column fixed-top">
+        <div class="w-100 d-flex navbar-light top-bar">
+            @*<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="navbar-toggler-icon"></span> </button>*@
+            <a class="navbar-brand" href="#"><img src="~/Contents/images/cargo-tracker-logo.png" width="140px" title=""></a>
+
+            <div class="client-logo ml-auto"><img src="~/Contents/images/shrowdhisri-logo.jpg" title="" width="170px"></div>
+        </div>
+
+    </nav>
+
+
+
+    <!--<section id="title-section">
+    Create Task
+
+          <div class="right-buttons"><button class="btn btn-outline-dark" title="Cancel"> Cancel</button> <button class="btn btn btn-outline-dark" title="Save & New">Save & New</button> <button class="btn btn-primary saveButton" title="Save"> Save</button></div>
+
+    </section>-->
+
+    <section id="main-section">
+        <div class="login-page center">
+            <form id="loginfrm" cv>
+                @*<div class="txt_field">
+                    <select class="userType" id="UserTypeId" name="UserTypeId">
+                        <option selected>Select User Type</option>
+                        <option value="1">Admin</option>
+                        <option value="2">Customer</option>
+                        <option value="3">Remote</option>
+                    </select>
+                    <span></span>
+
+                </div>*@
+                <div class="txt_field">
+                    <input name="username" id="username" type="text" cv-validations="notEmpty" cv-customErrorLabelId="userErrLbl">
+                    <span></span>
+                    <label>Username</label>
+                </div>
+                <div>
+                    <label id="userErrLbl" class="errorLabel"></label>
+                </div>
+
+                <div class="txt_field">
+                    <input name="Upassword" id="Upassword" type="password" cv-validations="notEmpty" cv-customErrorLabelId="passErrLbl">
+                    <span></span>
+                    <label>Password</label>
+                </div>
+                <div>
+                    <label id="passErrLbl" class="errorLabel"></label>
+                </div>
+                <div class="pass mt-2"><a href="#" class="forgot-pw mb-1">Forgot Password?</a></div>
+                <button type="button" id="btnlogin"  onclick="sendFormData(this, '/Home/AuthenticateLogin')" defaultenter="click" title="login">Login</button>
+                <div class="signup_link">
+
+                </div>
+            </form>
+
+            <form id="forgotfrm" action=" " class="forgot-form" style="display:none; padding-top:20px;" cv> 
+
+                <div class="txt_field">
+                    <input name="frgtemail" type="text" cv-validations="notEmpty|isValidEmailID_After_atrate" cv-customErrorLabelId="frgetmailErrLbl">
+                    <span></span>
+                    <label>Please Enter Email</label>
+                </div>
+                <div>
+                    <label id="frgetmailErrLbl" class="errorLabel"></label>
+                </div>
+                <p style="font-size:14px;">Please enter the email used during registration.</p>
+                <button type="button" class="loginbtn" title="login" id="btnsetnew" onclick="Tosetnewpass(this, '/Home/ForgotPassword')">Submit</button>
+                <div class="back-login text-center mt-2">Go back to <a href="#">Login</a></div>
+
+                <div class="signup_link">
+
+                </div>
+            </form>
+
+            <form class="setnewfrm" id="setnewfrm" method="POST" cv style=" display:none;" >
+                <h3  class="pt-4">Set New Password</h3>
+                <p>Please Enter New Password.</p>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group has-error">
+                            <input type="password" id="setnewpass" name="setnewpass" class="form-control" placeholder="Please enter password" cv-validations="notEmpty|minRange(6)|limitRange(50)" cv-errormessage="'notEmpty': '*Enter Password','minRange':'*must be more than 6 characters','limitRange':'Maximum character limit is 50'">
+
+                            <br />
+                            <input type="password" id="setnewpassconfirm" name="setnewpassconfirm" class="form-control" placeholder="Please confirm password" cv-validations="notEmpty|minRange(6)|limitRange(50)">
+
+                            <span id='message' class="errorLabel"></span>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Registration Success message -->
+
+                <button type="button"  class="loginbtn" id="btnsetnew" onclick="sendForGotPwdEmail(this, '/Home/SetNewPassword')">SUBMIT</button>
+                <br />
+                <div class="back-login text-center pb-4 mt-2">Go back to <a href="#">Login</a></div>
+
+            </form>
+
+        </div>
+    </section>
+
+   
+
+    <script type="text/javascript">
+        $(document).ready(function($) {
+            $("#myTags1").tagit();
+            $('#username').focus();
+        });
+    </script>
+
+    <!--Toaster files-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+
+    <script type="text/javascript" src="~/Contents/Script/MainScript/toastr-script.js"></script>
+    <script type="text/javascript" src="~/Contents/Script/Login/login.js"></script>
+
+    <!-- Chat Support-->
+    <!-- Chat Support-->
+    <script>
+$("#collapseMessageBoxLink").click(function(){
+    $(".chatBody").toggle();
+});
+    </script>
+
+
+
+    <!-- Multiselect option -->
+    <script type="text/javascript" src="~/Contents/Script/MainScript/chosen.js"></script>
+    <script type="text/javascript">
+$(function() {
+    $(".chzn-select").chosen({width: "100%"});
+});
+    </script>
+    <script>
+ $( document ).ready(function() {
+	$('.forgot-pw').click(function(){
+
+	    $("#loginfrm").hide();
+	    $(".forgot-form").show();
+	    $("#setnewfrm").hide();
+
+	});
+
+ $('.back-login').click(function(){
+
+     $("#loginfrm").show();
+     $(".forgot-form").hide();
+     $("#setnewfrm").hide();
+
+ });
+
+ $('#setnewpass, #setnewpassconfirm').on('keyup', function () {
+     debugger;
+     var pass = $('#setnewpass').val();
+     var confirmpass = $('#setnewpassconfirm').val();
+
+
+     if (pass.toString().trim() == confirmpass.toString().trim()) {
+         debugger;
+         $('#message').html('* Password Matched').css('color', 'green');
+         $('#btnsetnew').attr('disabled',false);
+         $("#message").delay(2000).fadeOut(200);
+     } else {
+         $('#message').html('* Password Not Matching').css('color', 'rgb(200, 0, 0)');
+         $('#btnsetnew').attr('disabled',true);
+         $("#message").delay(0).fadeIn(0);
+
+     }
+
+ });
+
+	});
+
+    </script>
+    <script>
+$(document).ready(function() {
+   var table = $('#myTable').DataTable({
+      /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+      'columnDefs': [
+         {
+            'targets': 0,
+            'checkboxes': {
+               'selectRow': true
+            }
+         }
+      ],
+      'select': {
+         'style': 'multi'
+      },
+      'order': [[1, 'asc']]
+   });
+
+   var errorMessages = {
+       notEmpty: "*Required",
+       validWholeNumber: "*Invalid Number",
+       validEmail: "*Invalid Email Id",
+       isValidEmailID_After_atrate: "*Invalid Email Id",
+       validateWebsite: "Invalid website name"
+   };
+   var objValidationParameter = {
+       ErrorMessages: errorMessages,
+       EnableOnChangeValidation: true,
+       ShowErrorLabel: true,
+       AddErrorClass: true
+   };
+   cv_initializeValidator(objValidationParameter);
+
+     @if (Session["timediff"] != null)
+   {
+
+       <text>
+       var timediff = @Session["timediff"];
+       if (parseInt(timediff) < parseInt("10"))
+       {
+           debugger;
+           $("#loginfrm").hide();
+           $("#setnewfrm").show();
+       }
+
+
+       </text>
+   }
+});
+    </script>
+
+    <script>
+$(document).ready(function(){
+
+// Date picker
+$('.hasDatepicker').datepicker({
+    format: 'mm/dd/yyyy',
+todayHighlight: true,
+
+});
+});
+    </script>
+
+
+
+    <!--Login Form Validation -->
+
+
+</body>
+</html>

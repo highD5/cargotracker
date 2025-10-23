@@ -1,0 +1,444 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Shippers";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+
+@*<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">*@
+@*<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/tagmanager/3.0.2/tagmanager.min.css">*@
+@*<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https:/s/cdnjs.cloudflare.com/ajax/libs/tagmanager/3.0.2/tagmanager.min.js"></script>*@
+<script src="~/Contents/Script/bootstrap-tagsinput.min.js"></script>
+<link rel="stylesheet" href="~/Contents/Style/MainStyle/bootstrap-tagsinput.css">
+<style>
+    .bootstrap-tagsinput {
+        border: none;
+        background-color: #fff;
+        border-bottom: 1px solid #ccc;
+        box-shadow: none;
+        display: inline-block;
+        padding: 4px 6px;
+        color: #555;
+        vertical-align: middle;
+        border-radius: 4px;
+        max-width: 100%;
+        line-height: 22px;
+        cursor: text;
+        width: 100%;
+    }
+
+        .bootstrap-tagsinput .tag {
+            margin-right: 2px;
+            color: white;
+            background: #0772bd;
+            padding: 2px 14px;
+            border-radius: 5px;
+        }
+
+        .bootstrap-tagsinput input {
+            border: none;
+            box-shadow: none;
+            outline: none;
+            background-color: transparent;
+            padding: 0 6px;
+            margin: 0;
+            display: inline-block;
+            width: auto;
+            max-width: inherit;
+        }
+</style>
+
+<section id="title-section">
+    Shipper
+    <div class="right-buttons">
+        <button class="btn btn-outline-dark" title="Cancel" onclick="location.href='@Url.Action("Shippers_View", "Shippers")'"> Cancel</button>
+        <button class="btn btn-primary saveButton" title="Save" defaultenter="click" id="btnsave" ng-click="SaveShipper(@ViewBag.shipperId)"> Save</button>
+    </div>
+</section>
+<section id="main-section">
+    <form id="shipperfrm" cv>
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Shipper Code <span class="red">*</span></label>
+                                <input type="text" name="shippercode" maxlength="10" id="shippercode" class="form-control floating-label_input" cv-validations="notEmpty|noContainSpecialCharacters|minRange(3)|limitRange(10)"
+                                        cv-errormessage='"minRange": "*Must contain 3 to 10 characters","limitRange":"Maximum character limit is 10"'>
+                                <div class="form-error" data-invalid="Please enter valid " data-valid="Required"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Shipper Name <span class="red">*</span></label>
+                                <input type="text" name="shipperName" maxlength="30" id="shipperName" class="form-control" cv-validations="notEmpty|noContainSpecialCharacters|minRange(3)|limitRange(30)"
+                                        cv-errormessage='"minRange": "*Must contain 3 to 30 characters","limitRange":"Maximum character limit is 30"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Address <span class="red">*</span></label>
+                                <input type="text" name="shipAddress" maxlength="100" id="shipAddress" class="form-control" cv-validations="notEmpty|minRange(3)|limitRange(100)"
+                                        cv-errormessage='"minRange": "*Must contain 3 to 100 characters","limitRange":"Maximum character limit is 100"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Country <span class="red">*</span></label>
+                                <select class="form-control  chzn-selectCountry" name="ddlcountry" id="ddlcountry"  ng-change="fn_GetState()" ng-model="selectCountry" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select</option>
+                                    @foreach (var country in ViewBag.Countries)
+                                    {
+                                        <option value="@country.CountryId">@country.Name</option>
+                                       
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">State <span class="red">*</span></label>
+                                <select class="form-control  chzn-selectStates" name="ddlstate" id="ddlstate" ng-change="fn_GetCities()" ng-model="selectState" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select</option>
+                                    <option ng-repeat="x in states" ng-init="$last && finished('chzn-selectStates')" value="{{x.StateId}}">{{x.Name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">City <span class="red">*</span></label>
+                                <select class="form-control  chzn-selectCities" name="ddlcity" id="ddlcity" cv-validations="notEmpty" cv-chosen="true">
+                                    <option value="">Select</option>
+                                    <option ng-repeat="x in cities" ng-init="$last && finished('chzn-selectCities')" value="{{x.CityId}}">{{x.Name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">PIN Code <span class="red">*</span></label>
+                                <input type="number" name="shipPincode" id="shipPincode" class="form-control floating-label_input" cv-validations="notEmpty|minRange(6)" cv-errormessage='"minRange": "*Must contain minimum 6 digits"' min="1" oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==6) return false;">
+                                <div class="form-error" data-invalid="Please enter valid " data-valid="Required"></div>
+                            </div>
+                        </div>
+                        @*<div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">PIN Code <span class="red">*</span></label>
+                                <input type="number" name="shipPincode" id="shipPincode" class="form-control floating-label_input col-md-10 col-sm-10 col-9" cv-validations="notEmpty|minRange(6)" cv-errormessage='"minRange": "*Must contain minimum 6 digits"' min="1" oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==6) return false;">
+                            </div>
+                        </div>*@
+
+                        <div class="col-md-2 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">IEC <span class="red">*</span></label>
+                                <input type="text" name="shipIEC" maxlength="20" class="form-control" cv-validations="notEmpty|noContainSpecialCharacters|minRange(3)|limitRange(20)"
+                                        cv-errormessage='"minRange": "*Must contain 3 to 20 characters","limitRange":"Maximum character limit is 20"'>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">GST <span class="red">*</span></label>
+                                <input type="text" name="shipGST" id="shipGST" maxlength="15" class="form-control" cv-validations="notEmpty|noContainSpecialCharacters|minRange(15)|limitRange(15)|isvalidGST"
+                                        cv-errormessage='"minRange": "*Must contain 15 characters","isvalidGST":"*Not a valid GST No.","limitRange":"Maximum character limit is 15"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Phone<span class="red">*</span></label>
+                                <div class="">
+                                    <select class="form-control col-md-2 col-sm-2 col-3 float-left" name="ddlPhonecode">
+                                        <option value="">Select...</option>
+                                        @foreach (var contactcode in ViewBag.Countries)
+                                        {
+                                            <option value="@contactcode.PhoneCode" @(contactcode.CountryId == 101 ? "selected" : "")>@contactcode.PhoneCode</option>
+                                        }
+                                    </select>
+                                    <input type="number" name="shipPhone" id="shipPhone" class="form-control floating-label_input col-md-10 col-sm-10 col-9" cv-validations="notEmpty|minRange(10)" cv-errormessage='"minRange": "*Must contain minimum 10 digits"' min="1" oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==10) return false;">
+
+                                </div>
+
+                               
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Phone(Optional)</label>
+                                <div class="">
+                                    <select class="form-control col-md-2 col-sm-2 col-3 float-left" name="ddlPhonecodeOp">
+                                        <option value="">Select...</option>
+                                        @foreach (var contactcode in ViewBag.Countries)
+                                        {
+                                            <option value="@contactcode.PhoneCode" @(contactcode.CountryId == 101 ? "selected" : "")>@contactcode.PhoneCode</option>
+                                        }
+                                    </select>
+                                    <input type="number" name="shipPhoneOp" id="shipPhoneOp" class="form-control floating-label_input col-md-10 col-sm-10 col-9" cv-validations="minRange(0)|limitRange(10)" cv-errormessage='"minRange": "*Must contain minimum 10 digits"' min="1" oninput="this.value = !!this.value && Math.abs(this.value) >= 0 ? Math.abs(this.value) : null" onKeyPress="if(this.value.length==10) return false;">
+                                   
+                                </div>
+                               
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Username<span class="red">*</span></label>
+                                <input type="email" name="shipUserId" maxlength="30" class="form-control" onkeypress="return AvoidSpace(event)" cv-validations="notEmpty|minRange(3)|limitRange(30)"
+                                        cv-errormessage='"minRange": "*Must contain 3 to 30 characters","limitRange":"Maximum character limit is 30"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Password<span class="red">*</span></label>
+                                <input type="password" name="shipPass" id="shipPass" maxlength="6" class="form-control" cv-validations="notEmpty|minRange(1)|limitRange(6)"
+                                        cv-errormessage='"minRange": "*Must contain 3 to 6 characters","limitRange":"Maximum character limit is 6"'>
+                                <span toggle="#password-field" id="eye" onclick="myFunction();" class="fa fa-fw fa-eye-slash field-icon toggle_password"></span>
+
+                            </div>
+                        </div>
+                      
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Phyto User Id</label>
+                                <input type="text" name="shipphyUserId" maxlength="30" class="form-control" onkeypress="return AvoidSpace(event)" cv-validations="limitRange(30)"
+                                       cv-errormessage='"minRange": "*Must contain 3 to 30 characters","limitRange":"Maximum character limit is 30"'>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Phyto Password</label>
+                                <input type="password" name="shipphyPass" id="shipphyPass" maxlength="6" class="form-control" cv-validations="limitRange(6)"
+                                       cv-errormessage='"minRange": "*Must contain 3 to 6 characters","limitRange":"Maximum character limit is 6"'>
+                                <span toggle="#password-field" id="eye" onclick="myFunction2();" class="fa fa-fw fa-eye-slash field-icon toggle_password"></span>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Reporting Email(s)<span class="red">*</span></label>
+                               
+                                <div class="col-12">
+                                   
+                                    <input type="text" name="shiEmail" id="shiEmail" maxlength="500" class="form-control"   cv-validations="notEmpty|minRange(3)|limitRange(500)|validateEmailList"
+            cv-errormessage='"minRange": "*Must contain 3 to 500 characters","limitRange":"Maximum character limit is 500"'> @*data-role="tagsinput"*@
+                                </div>
+                        </div>
+                        <div class="col-md-12 col-12">
+                            <label class="switch-active">
+                                <input type="checkbox" class="switch-input" checked="checked" id="chkactive" name="chkactive" >
+                                <span class="switch-label" data-on="Active" data-off="Inactive"></span>
+                                <span class="switch-handle switch2"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+  
+    <!--/row-->
+
+</section>
+@*<script type="text/javascript">
+		$(".tm-input").tagsManager();
+</script>*@
+<script type="text/javascript" src="~/Contents/Script/AngularController/Shipper/ShipperCreate.js"></script>
+<script type="text/javascript" src="~/Contents/Script/AngularController/Shipper/shippertags.js"></script>
+<script type="text/javascript">
+$(function() {
+    $(".chzn-selectCountry,.chzn-selectStates,.chzn-selectCities").chosen({
+    width: "100%",
+    search_contains: true
+  });
+});
+</script>
+
+<script>
+    function AvoidSpace(event) {
+        var k = event ? event.which : window.event.keyCode;
+        if (k == 32) return false;
+    }
+    var stopChangeEvent = false;
+    var currnetcountryid="101";
+    $(document).ready(function () {
+        $("#shippercode").focus();
+        var table = $('#myTable').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+
+        var errorMessages = {
+            notEmpty: "*Required",
+            validWholeNumber: "*Invalid Number",
+            validEmail: "*Invalid Email Id",
+            isValidEmailID_After_atrate: "*Invalid Email Id",
+            validateWebsite: "Invalid website name",
+            noContainSpecialCharacters: "*No Special characters allowed",
+            validateEmailList: "*Invalid Email Id"
+        };
+        var objValidationParameter = {
+            ErrorMessages: errorMessages,
+            EnableOnChangeValidation: true,
+            ShowErrorLabel: true,
+            AddErrorClass: true
+        };
+        cv_initializeValidator(objValidationParameter);
+
+        @if (@ViewBag.currentCountryId != null)
+
+        {
+            <text>
+        currnetcountryid = @ViewBag.currentCountryId;
+        </text>
+
+        }
+        else
+        {
+            <text>
+        currnetcountryid = "101";
+        </text>
+
+        }
+
+        @if(ViewBag.shipperInfo != null)
+        {
+            var Shipper = ViewBag.shipperInfo[0];
+                <text>
+        $("#btnsave").html('Update');
+        $("[name=shippercode]").val('@Shipper.ShipperCode');
+        $("[name=shipperName]").val('@Shipper.ShipperName');
+        $("[name=shipAddress]").val('@Shipper.Address');
+        $("[name=shipIEC]").val('@Shipper.IEC');
+        $("[name=shipGST]").val('@Shipper.GST');
+
+        $("[name=ddlPhonecode]").val('@Shipper.Phonecode');
+        $("[name=shipPhone]").val('@Shipper.Phone');
+
+        $("[name=ddlPhonecodeOp]").val('@Shipper.Phonecode2');
+        $("[name=shipPhoneOp]").val('@Shipper.Phone2');
+
+        $("[name=shiEmail]").val('@Shipper.ReportingEmails');
+        $("[name=shipUserId]").val('@Shipper.Username');
+        $("[name=shipPass]").val('@Shipper.Password');
+        $("[name=shipphyUserId]").val('@Shipper.PhytoId');
+        $("[name=shipphyPass]").val('@Shipper.PhytoPass');
+        $("[name=shipPincode]").val('@Shipper.shipPincode');
+        //$("[name=shipUserId]").attr('disabled',true);
+        //$("[name=shipPass]").attr('disabled',true);
+        debugger;
+        var $scope = angular.element(document.getElementsByTagName("body")[0]).scope();
+        // $scope.selectCountry = '@(Shipper.CountryId != 0 ? Shipper.CountryId : "")';
+        $scope.fn_GetState('@Shipper.CountryId');
+        // $scope.selectState = '@(Shipper.StateId != 0? Shipper.StateId : "")';
+        $scope.fn_GetCities('@Shipper.StateId');
+        // $scope.selectCity = '@(Shipper.CityId != 0 ? Shipper.CityId : "")';
+
+        setTimeout(function () {
+            debugger;
+            $("[name=ddlcountry]").chosen().val('@Shipper.CountryId');
+            $("[name=ddlstate]").chosen().val('@Shipper.StateId');
+            $("[name=ddlcity]").chosen().val('@Shipper.CityId');
+            $("[name=ddlcountry]").trigger("chosen:updated");
+            $("[name=ddlstate]").trigger("chosen:updated");
+            $("[name=ddlcity]").trigger("chosen:updated");
+            stopChangeEvent = false;
+        }, 2000);
+
+
+
+
+
+
+        @if (@Shipper.Active == 1)
+         {
+             <text>$("#chkactive").prop("checked", true);</text>
+         }
+         else
+         {
+             <text>$("#chkactive").prop("checked", false);</text>
+         }
+
+        </text>
+
+        }
+        else
+        {
+             <text>
+        var $scope = angular.element(document.getElementsByTagName("body")[0]).scope();
+        setTimeout(function() {
+            debugger;
+            $("[name=ddlcountry]").chosen().val('101');
+            $("[name=ddlcountry]").trigger("chosen:updated");
+            stopChangeEvent = false;
+        }, 1000);
+        setTimeout(function() {
+            debugger;
+            $scope.fn_GetState('101');
+            stopChangeEvent = false;
+        }, 2000);
+
+        </text>
+        }
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        debugger;
+
+        $("#shipGST").on("keypress", function (event) {
+            debugger;
+            this.value = this.value.toUpperCase();
+
+        });
+
+  
+        function isvalidGST(gst) {
+            debugger;
+            var d = new RegExp("^([0]{1}[1-9]{1}|[1-2]{1}[0-9]{1}|[3]{1}[0-7]{1})([a-zA-Z]{5}[0-9]{4}[a-zA-Z]{1}[1-9a-zA-Z]{1}[zZ]{1}[0-9a-zA-Z]{1})+$");
+
+            return d.test(gst);
+
+
+        }
+
+
+    });
+
+</script>
+<script>
+    $('input').keypress(function (e) {
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+
+    function myFunction() {
+        var x = document.getElementById("shipPass");
+        if (x.type === "password") {
+            x.type = "text";
+        } else {
+            x.type = "password";
+        }
+    }
+
+    function myFunction2() {
+        var x = document.getElementById("shipphyPass");
+        if (x.type === "password") {
+            x.type = "text";
+        } else {
+            x.type = "password";
+        }
+    }
+</script>
+

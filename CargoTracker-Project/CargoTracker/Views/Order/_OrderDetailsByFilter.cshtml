@@ -1,0 +1,91 @@
+﻿<div class="table-responsive">
+    <table id="myTable" class="table table-striped table-bordered table-hover shipper-table">
+        <thead>
+            <tr>
+                <th width="5%" class="text-left">Ref #</th>
+                <th width="10%">Invoice No.</th>
+                <th width="10%">Brands</th>
+                <th width="10%">Invoice Date</th>
+                <th width="10%"> Shipper Code</th>
+                <th width="10%">Shipper Name</th>
+                <th>Fumigation Company </th>
+                <th>Fumigation</th>
+                <th>Gel Packets </th>
+                <th>Surveyor </th>
+                <th>No. of Containers </th>
+                <th> Bill No. </th>
+                <th> Bill Date</th>
+                <th> BL. No.</th>
+                <th> </th>
+            </tr>
+        </thead>
+        <tbody class="upper">
+            @{
+                if (ViewBag.OrderList != null)
+                {
+                    foreach (var item in ViewBag.OrderList)
+                    {
+
+                        <tr orderid="@item.orderId">
+                            <td class="text-left">@item.orderId</td>
+                            <td class="text-left">@item.ShipperInvoiceNo</td>
+                            @if (@item.Brandname.Length == 0)
+                            {
+                                <td class="text-center">@item.Brandname</td>
+                            }
+                            else if (@item.Brandname.Length > 10)
+                            {
+                                <td class="text-center">@item.Brandname.Substring(0, 10)... <a data-toggle="tooltip" class="tip-right" title="" data-original-title="@item.Brandname"><i class="fa fa-info-circle"></i></a></td>
+                            }
+                            else
+                            {
+                                <td class="text-center">@item.Brandname</td>
+                            }
+                            @*<td class="text-left">@(item.ShipperInvoice == null ? "" : item.ShipperInvoice)</td>*@
+                            <td class="text-center">
+                                @if (item.ShipperInvoice != null)
+                                {
+
+                                    DateTime date = Convert.ToDateTime(item.ShipperInvoice);
+                                    <span style="display:none">@("" + date.Year + (date.Month > 9 ? date.Month.ToString() : "0" + date.Month) + (date.Day > 9 ? date.Day.ToString() : "0" + date.Day))</span>
+
+                                                <text>
+                                                    @item.ShipperInvoice
+                                                </text>
+                                }
+                            </td>
+
+                            <td class="text-left">@item.shipperCode</td>
+                            <td class="text-left">@item.shipperName</td>
+                            <td class="text-left">@item.FumigationCompany</td>
+                            <td class="text-left">@item.fumigationtype</td>
+                            <td class="text-left">@item.gelpackets</td>
+                            <td class="text-left">@item.Surveyor</td>
+                            <td class="text-left">@item.containercount</td>
+                            <td class="text-left">@item.shippingBillNo</td>
+                            @*<td class="text-left">@(item.shippingbill == null ? "" : item.shippingbill)</td>*@
+                            <td class="text-center">
+                                @if (item.shippingbill != null)
+
+                                {
+                                    DateTime date = Convert.ToDateTime(item.ShipperInvoice);
+                                    <span style="display:none">@("" + date.Year + (date.Month > 9 ? date.Month.ToString() : "0" + date.Month) + (date.Day > 9 ? date.Day.ToString() : "0" + date.Day))</span>
+
+                                                <text>
+                                                    @item.shippingbill
+                                                </text>
+                                }
+                            </td>
+
+                            <td class="text-left">@item.BLNo</td>
+                            <td><a href="/Order/Order_Create?id=@item.orderId"><i class="fa fa-edit"></i></a></td>
+                        </tr>
+                    }
+                }
+            }
+
+        </tbody>
+    </table>
+
+</div>
+

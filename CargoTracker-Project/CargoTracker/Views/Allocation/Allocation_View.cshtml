@@ -1,0 +1,632 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - AllocateView";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+<style>
+    .lbl {
+        border-bottom: none;
+    }
+
+    .allocationbody {
+        height: 450px;
+        overflow: auto;
+    }
+</style>
+<section id="title-section">
+    View Allocation
+    <a data-toggle="tooltip" class="tip-right" title="" data-original-title="This screen will show all the Available Stock.">
+        <i class="fa fa-question-circle"></i>
+    </a>
+    <div class="right-buttons">
+        <button class="btn-primary default-icon" id="btnExport" title="Export to Excel" onclick="exportExcel();"> <i class="far fa-file-excel"></i> Export to Excel</button>
+    </div>
+</section>
+
+
+
+<section id="main-section">
+    <div class="container-fluid">
+        <div class="card mb-4">
+            <div class="card-body">
+                <form id="ViewAllocation">
+                    <div class="row">
+                        <div class="col-md-2 col-sm-6 col-6">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Shipper</label>
+                                <select class="form-control  chzn-select" name="ddlshipper" id="ddlshipper">
+                                    <option selected="" value="">Select</option>
+                                    @foreach (var item in ViewBag.Shippers)
+                                {
+                                        <option value="@item.shipperId">@item.ShipperName</option>
+                                }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6 col-6">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Brand</label>
+                                <select class="form-control  chzn-select" name="ddlbrand" id="ddlbrand">
+                                    <option selected="" value="">Select</option>
+                                    @foreach (var item in ViewBag.Brands)
+                                {
+                                        <option value="@item.BrandId">@item.BrandName</option>
+                                }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-1 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label"> </label>
+                                <select class="form-control" name="source">  
+                                    <option value="">Select</option>                                                                     
+                                    <option value="1">All</option>
+                                    <option value="2">Pending Allocation</option>
+                                    <option value="3">Allocated</option>
+
+
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Shipping Bill Date </label>
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6 col-6">
+                                        <input type="text" name="frmdate" id="frmdate" class="form-control date-picker hasDatepicker" placeholder="From Date">
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-6">
+                                        <input type="text" name="todate" id="todate" class="form-control date-picker hasDatepicker" placeholder="To Date">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Order Status</label>
+                                <select class="form-control  " name="status">
+                                    <option value="0" selected="selected">Select</option>
+                                    <option value="1">Open</option>
+                                    <option value="2">Closed</option>
+                                    <option value="3">Disable</option>
+
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-1 col-sm-6 col-12 text-right">
+                            <button class="btn btn-primary mt-3" title="Search" onclick="ViewSearchData();"> OK</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+
+
+        <div class="table-responsive mt-4">
+            <table id="myTable2" class="table table-striped table-bordered table-hover shipper-table text-left">
+                <thead>
+                    <tr>
+                        <th class="text-left">Shipper</th>
+                        <th class="text-left">Brand</th>
+                        @*<th>Invoice </th>*@
+                        <th>Total Required.(MTS)</th>
+                        <th>Allocated.(MTS)</th>
+                        <th>Pending.(MTS)</th>
+                        <th>Available Qty.(MTS)</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody class="upper">
+                    @{
+                        if (ViewBag.AllocateList != null)
+                        {
+                            foreach (var item in ViewBag.AllocateList)
+                            {
+                                if (@item.balanceQty != 0)
+                                {
+                                    <tr>
+                                        <td id="@item.shipperid" class="text-left shipper">@item.shippername</td>
+                                        <td id="@item.brandid" class="text-left brand">@item.brandname</td>
+                                        <td class="text-center total">@item.ReqQty</td>
+                                        <td class="text-center allocated">@item.allocateQty</td>
+                                        <td class="text-center balance">@item.balanceQty</td>
+                                        <td class="text-center weight">@String.Format("{0:0.00}", @item.weight)</td>
+                                        <td><a href="#" title="Edit" data-toggle="modal" data-target="#editAllocation" onclick="GetPopup(event);" data-backdrop="static" data-keyboard="false"><i class="fa fa-edit"></i></a></td>
+                                    </tr>
+                                }
+                            }
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+    <!--/row-->
+
+</section>
+ <!--Popups-->
+
+
+<div class="modal fade" id="editAllocation" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Allocated</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">&times;</span> </button>
+            </div>
+            <div class="modal-body allocationbody">
+                <div class="row mt-4 mb-4">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover shipper-table text-left">
+                            <thead>
+                            <th>Shipper</th>
+                            <th>Brand</th>
+                            @*<th>Invoice</th>*@
+                            <th>Total Required.(MTS)</th>
+                            <th>Allocated.(MTS)</th>
+                            <th>Pending.(MTS)</th>
+                            <th>Avilable Qty.(MTS)</th>
+
+                            <thead>
+
+                            <tbody>
+                                <tr>
+                                    <td id="tdshipper"></td>
+                                    <td id="tdbrand"></td>
+                                    @*<td>I124</td>*@
+                                    <td id="tdTotal"></td>
+                                    <td id="tdAllocated"></td>
+                                    <td id="tdPending"></td>
+                                    <td id="weight"></td>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="multi-field-wrapper">
+
+                    <div class="multi-fields" style="display: none;">
+                        <div class="row multi-field">
+
+                            <div class="col-md-2 col-sm-6 col-5">
+                                <div class="form-group">
+                                    <label for="label" class="control-label">Invoice</label>
+                                    <select class="form-control" name="InvoiceList" id="InvoiceList" onchange="getInfoByInvoice()" cv-validations="notEmpty" cv-chosen="true">
+                                        <option selected="" value="">Select</option>
+
+                                    </select>
+                                </div>
+                            </div>
+                            @*<div class="col-md-2 col-sm-6 col-5">
+                                <div class="form-group">
+                                    <label for="label" class="control-label">BL NO.</label>
+                                    <label id="lblblno" name="lblblno" class="form-control lbl"></label>
+                                </div>
+                            </div>*@
+                            <div class="col-md-2 col-sm-6 col-5">
+                                <div class="form-group">
+                                    <label for="label" class="control-label">Destination</label>
+                                    <label id="lbldesti" name="lbldesti" class="form-control lbl"></label>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-sm-6 col-5">
+                                <div class="form-group">
+                                    <label for="label" class="control-label">Required</label>
+                                    <label id="lblreq" name="lblreq" class="form-control lbl"></label>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-sm-6 col-5">
+                                <div class="form-group">
+                                    <label for="label" class="control-label">Allocate</label>
+                                    <input type="text" id="allocate" name="allocate" class="form-control" onKeyPress="if(this.value.length==7) return false;">
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-sm-6 col-5">
+                                <div class="form-group">
+                                    <label for="label" class="control-label">Balance</label>
+                                    <label id="balance" name="balance" class="form-control lbl"></label>
+                                </div>
+                            </div>
+                            <div class="col-md-1 col-sm-6 col-5">
+                                <button type="button" class="remove-field btn btn-danger btn-sm" title="Delete entry" onclick="DeleteAlloc();"><i class="fa fa-times"></i></button>
+                            </div>
+                        </div>
+                        <br />
+                    </div>
+                    <br/>
+                    <hr/>
+                    <br/>
+                    <button type="button" class="add-field btn btn-primary">Add </button>
+                </div>
+            </div>
+            <!--======================================================-->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button id="btnupdate" type="button" class="btn btn-primary saveButton" ng-click="UpdateAllocation()" >Update</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="~/Contents/Script/AngularController/Allocation/AllocateCreate.js"></script>
+
+<script>
+$(document).ready(function(){
+
+// Date picker
+$('.hasDatepicker').datepicker({
+    format: 'dd-M-yyyy',
+todayHighlight: true,
+
+});
+});
+</script>
+<script>
+    $(document).ready(function () {
+
+        $(function () {
+            $(".chzn-select").chosen({
+                width: "100%",
+                search_contains: true
+            });
+        });
+
+            var table = $('#myTable').DataTable({
+               /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+                "scrollY": '58vh',
+                "scrollX": true,
+               'select': {
+                  'style': 'multi'
+               },
+               'order': [[1, 'asc']],
+         	  "bPaginate": true,
+             "bLengthChange": false,
+             "bFilter": true,
+             //"bSort": false,
+             "bInfo": true,
+             "bAutoWidth": false
+            });
+         });
+</script>
+<script>
+         $(document).ready(function() {
+            var table = $('#myTable2').DataTable({
+               /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+                "scrollY": '58vh',
+                "scrollX": true,
+               'select': {
+                  'style': 'multi'
+               },
+               'order': [],// [[1, 'asc']],
+         	  "bPaginate": true,
+             "bLengthChange": true,
+             "bFilter": true,
+            
+             "bInfo": true,
+             "bAutoWidth": false
+            });
+         });
+</script>
+
+<script>
+    var shipperid = 0; var brandid = 0; var qty = 0;
+
+    $(document).on("keyup", "#allocate", pressHandler1);
+    function pressHandler1(e) {
+        debugger;
+        var parentEle = e.target.closest(".row");
+        var Required = parseFloat($(parentEle).find("#lblreq").html());
+        
+        var Allocate = parseFloat($(parentEle).find("#allocate").val());
+
+        if (Allocate <= Required) {
+           
+                var res = Required - Allocate;
+
+                $(parentEle).find("#balance").html(Math.round(res));
+                fn_hideErrorLabel($(parentEle).find("#allocate")[0]);
+          
+            
+        }
+        else {
+            fn_showErrorLabel($(parentEle).find("#allocate")[0], "Value should be less than or equal to the Required.");
+            $(parentEle).find("#balance").html('0');
+        }
+
+    }
+
+
+
+
+$('.multi-field-wrapper').each(function () {
+    var $wrapper = $('.multi-fields', this);
+    $(".add-field", $(this)).click(function (e) {
+        debugger;
+        var multiFields = event.target.closest(".multi-field-wrapper").querySelectorAll('.multi-field');
+        var lastSelectEle = $(multiFields[(multiFields.length - 1)]).find("#InvoiceList"), lastSelectedOrderId = lastSelectEle.val();
+        if (lastSelectedOrderId) {
+            //var invoice = invoiceList.filter(i => i.orderid == lastSelectedOrderId)[0];
+           // invoiceList.splice(invoiceList.indexOf(invoice), 1);
+            if (invoiceList.length) {
+                len = invoiceList.length;
+                addMultiField(invoiceList);
+                //$('.multi-field:first-child', $wrapper).find("select").chosen("destroy");
+                //var ele = $('.multi-field:first-child', $wrapper).clone(true).appendTo($wrapper);//.find('input,select,label');.val('').html('').focus();
+
+                //setTimeout(function () {
+                //    var mySelect = ele.find('#InvoiceList');
+                //    mySelect.chosen("destroy");
+                //    setTimeout(function () {
+                //        mySelect[0].innerHTML = "<option value='' selected>Select</option>";
+                //        for (var i = 0; i < invoiceList.length; i++) {
+                //            mySelect[0].innerHTML += "<option value='" + invoiceList[i].orderid + "'>" + invoiceList[i].shipperInvoiceNo + "</option>";
+
+                //        }
+                //        mySelect.chosen();
+                //        ele.find("input,select").val('').focus();
+                //        ele.find("label.form-control").html('');
+                //    }, 100);
+                //}, 100);
+            }
+            else
+            {
+                toastr['warning']("No Invoice available to add for this shipper and brand");
+            }
+        }
+        //$('.multi-field:first-child', $wrapper).find("select").chosen();
+        //ele.find("select").chosen();
+    });
+    $('.multi-field .remove-field', $wrapper).click(function () {
+        debugger;
+        if ($('.multi-field', $wrapper).length > 1)
+            $(this).parent('.multi-field').remove();
+    });
+});
+
+function addMultiField(invoiceList) {
+
+    var multiField = allocationMultiField.cloneNode(true);
+    multiField.style.display = "block";
+    var mySelect = $(multiField.querySelector('#InvoiceList'));
+    // mySelect.chosen("destroy");
+    setTimeout(function () {
+        mySelect[0].innerHTML = "<option value='' selected>Select</option>";
+        for (var i = 0; i < invoiceList.length; i++) {
+            mySelect[0].innerHTML += "<option value='" + invoiceList[i].orderid + "'>" + invoiceList[i].shipperInvoiceNo + "</option>";
+
+        }
+
+        mySelect.chosen();
+    }, 100);
+    //if (len == prelen)
+    //{
+    var multiFieds = allocationMultiField.parentElement.querySelectorAll(".multi-fields");
+    allocationMultiField.parentElement.insertBefore(multiField, multiFieds[multiFieds.length - 1].nextSibling);//.appendChild(multiField);
+    //}
+    //else
+    //{
+    //    allocationMultiField.parentElement(multiField, allocationMultiField.parentElement.childNodes[0]);//.appendChild(multiField);
+    //}
+    return multiField;
+}
+
+
+var invoiceList = [], allocationMultiField = document.querySelector("#editAllocation .multi-fields"), currRow;
+function GetPopup(e) {
+
+    debugger;
+    currRow = e.target.closest("tr");
+    clearInput("#editAllocation");
+    var tr = e.target.closest("tr");
+    var shipper = tr.querySelector(".shipper").innerText;
+    var brand = tr.querySelector(".brand").innerText;
+    var total = tr.querySelector(".total").innerText;
+    var allocated = tr.querySelector(".allocated").innerText;
+    var balance = tr.querySelector(".balance").innerText;
+    var weight = tr.querySelector(".weight").innerText;
+    qty = tr.querySelector(".weight").innerText;
+    shipperid = tr.querySelector(".shipper").id;
+    brandid = tr.querySelector(".brand").id;
+
+    $.ajax({
+        method: 'Post',
+        url: '/Allocation/GetInvoiceList2',
+        data: { shipperid: shipperid, brandid: brandid },
+    }).then(function (data) {
+        debugger;
+        invoiceList = data.ddlshipper;
+      //  var mySelect = $('#InvoiceList');
+      //  var row = mySelect[0].closest(".row");
+      //  mySelect.chosen("destroy");
+      ////  setTimeout(function () {
+      //      mySelect[0].innerHTML = "<option value='' selected>Select</option>";
+      //      for (var i = 0; i < data.ddlshipper.length; i++) {
+      //          mySelect[0].innerHTML += "<option value='" + data.ddlshipper[i].orderid + "'>" + data.ddlshipper[i].shipperInvoiceNo + "</option>";
+
+      //      }
+
+         //   mySelect.chosen();
+        //  }, 100);
+        var oldMultiFields = $("#editAllocation .multi-fields");
+        for (var i = 1; i < oldMultiFields.length; i++)
+            oldMultiFields[i].remove();
+            if (data.editdata[0][0] != "0")
+            {
+                data.editdata.forEach((edit, index) => {
+                    var newRow = addMultiField(invoiceList); //row.cloneNode(true);
+                    setTimeout(function () {
+                        newRow.querySelector("#InvoiceList").value = edit.orderid;
+                        $(newRow.querySelector("#InvoiceList")).trigger("chosen:updated");
+                        var invoice = invoiceList.filter(i => i.orderid == edit.orderid)[0];
+                        invoiceList.splice(invoiceList.indexOf(invoice), 1);
+                    }, 500);
+                    // newRow.querySelector("#lblblno").innerHTML = edit.BLNO;
+                    newRow.querySelector("#lbldesti").innerHTML = edit.POD;
+                    newRow.querySelector("#lblreq").innerHTML = edit.ReqQty;
+                    newRow.querySelector("#allocate").value = edit.allocateQty;
+                    newRow.querySelector("#balance").innerHTML = edit.balanceQty;
+                    newRow.setAttribute("allocationid", edit.allocationid);
+                    //row.parentElement.appendChild(newRow);
+                    if (index > 0)
+                        newRow.style.marginTop = "20px";
+                });
+              //  row.style.display = "none";
+               // $(row.parentElement).find("select").chosen();
+            }
+            else
+                addMultiField(invoiceList);
+            
+        
+    });
+
+
+    $("#tdshipper").html(shipper);
+    $("#tdbrand").html(brand);
+    $("#tdTotal").html(total);
+    $("#tdAllocated").html(allocated);
+    $("#tdPending").html(balance);
+    $("#weight").html(weight);
+}
+
+function getInfoByInvoice() {
+    debugger;
+    var selectEle = event.target, parentEle = selectEle.closest(".row");
+    orderid = $(parentEle).find("#InvoiceList").val();
+    $.ajax({
+        method: 'Post',
+        url: '/Allocation/GetInforById',
+        data: { orderid: orderid, brandid: brandid },
+    }).then(function (data) {
+        debugger;
+        $(parentEle).find("#lblblno").html(data.list[0].BLNo);
+        $(parentEle).find("#lbldesti").html(data.list[0].POD);
+        $(parentEle).find("#lblreq").html(data.list[0].OrderQty);
+    }
+    );
+}
+
+
+function cancel() {
+    modelEle = event.target.closest(".modal");
+    modelEle.remove();
+
+}
+
+function DeleteAlloc(allocationId)
+{
+    debugger;
+    var buttonEle = event.target;
+    var allocationId = event.target.closest(".multi-fields").getAttribute("allocationid"), dialogBoxEle;//buttonEle.closest(".row").getAttribute("allocationid"), dialogBoxEle;
+    var customObj = {
+        Title: "Confirm",
+        Message: "This will delete the selected allocation detail",
+        Buttons: ["Proceed", "Cancel"],
+        CallBacks: [function () {
+            dialogBoxEle = event.target.closest(".modal");
+            deleteAlloc(allocationId)
+        }, cancel]
+
+    };
+    showDialogBox(customObj);
+
+    var deleteAlloc = function (allocationId) {
+        debugger;
+        if (allocationId!=null&&allocationId!="")
+        {
+            $.ajax({
+                method: 'Post',
+                url: '/Allocation/DeleteById',
+                data: { allocationId: allocationId },
+            }).then(function (data) {
+                debugger;
+                if (data.result == 1) {
+                    toastr['success']("Deleted successfully.");
+                    buttonEle.closest(".row").remove();
+                    $("#editAllocation").modal("hide");
+                    setTimeout(function () {
+                        window.location.href = "/Allocation/Allocation_View";
+                    }, 2000);
+                }
+                else {
+
+                    toastr['error']("Something went wrong,Data not deleted.");
+
+                }
+                dialogBoxEle.remove();
+            }
+        );
+        }
+        else
+        {
+            toastr['error']("Please save entry then only you can delete.");
+            cancel();
+        }
+        
+    };
+
+}
+
+function exportExcel() {
+    debugger;
+    $("#btnExport").attr('disabled', true);
+    $("#btnExport").html('Processing...');
+    var filter = $("#myTable2_filter input.form-control.form-control-sm").val();
+    var button = event.target, previousText = button.innerHTML;
+    var queryString = "filter=" + filter + "&ddlshipper=" + $("[name='ddlshipper']").val() + "&ddlbrand=" + $("[name='ddlbrand']").val() + "&frmdate=" + $("[name='frmdate']").val() + "&todate=" + $("[name='todate']").val() + "&status=" + $("[name='status']").val() + "&source=" + $("[name='source']").val();
+    var rowElement = button.closest("tr");
+    $.ajax({
+        method: 'Post',
+        async: false,
+        url: '/Allocation/ExportToExcel_View',
+        data: queryString,
+    }).then(function (data) {
+        debugger;
+        if (data != "") {
+            downloadfile(data);
+            $("#btnExport").attr('disabled', false);
+            $("#btnExport").html('Export to Excel');
+        }
+        else {
+            $("#btnExport").attr('disabled', false);
+            $("#btnExport").html('Export to Excel');
+        }
+    });
+  
+}
+function downloadfile(url) {
+    debugger;
+    var a = document.createElement("a");
+    a.href = url;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+</script>
+<script>
+    $('input').keypress(function (e) {
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+    $('#editAllocation').on('hidden', function () {
+        debugger;
+        clearInput();
+    });
+    function clearInput(selector) {
+        debugger;
+        $(selector).find('input[type=text], input[type=password], input[type=number], input[type=email], textarea').val('');
+       // $(selector).find('#InvoiceList').val('').trigger("chosen:updated");
+        $(selector).find('.multi-field label.form-control').html('');
+
+        setTimeout(function () {
+            $("#editAllocation #InvoiceList").val('').trigger("chosen:updated");
+        },200);
+        
+    };
+</script>
+

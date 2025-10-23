@@ -1,0 +1,119 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Varites";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<section id="title-section">
+    Varites
+    <div class="right-buttons">
+        <button class="btn btn-outline-dark" title="Cancel" onclick="location.href='@Url.Action("Varieties_View", "Varieties")'">Cancel</button>
+        <button class="btn btn-primary saveButton" title="Save" id="btnsave" defaultenter="click" ng-click="SaveVarity(@ViewBag.varietyid)"> Save</button>
+    </div>
+</section>
+<section id="main-section">
+    <form id="varityfrm" cv>
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-md-4 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label required">Variety</label>
+                                <input type="text" name="varityName" maxlength="20" id="varityName" class="form-control" cv-validations="notEmpty|minRange(3)|limitRange(20)"
+                                        cv-errormessage='"minRange": "*Must contain 3 to 20 characters","limitRange":"Maximum character limit is 20"'>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8 col-sm-6 col-12">
+                            <div class="form-group">
+                                <label for="label" class="control-label">Description</label>
+                                <input type="text" name="varityDescp" maxlength="50" id="varityDescp" class="form-control" cv-validations="minRange(0)|limitRange(50)"
+                                       cv-errormessage='"minRange": "*Must contain 3 to 50 characters","limitRange":"Maximum character limit is 50"'>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12 col-12">
+                            <label class="switch-active">
+                                <input type="checkbox" class="switch-input" checked="checked" name="chkActive" id="chkActive">
+                                <span class="switch-label" data-on="Active" data-off="Inactive"></span>
+                                <span class="switch-handle switch2"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+ 
+    <!--/row-->
+
+</section>
+<script type="text/javascript" src="~/Contents/Script/AngularController/variety/CreateVariety.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#varityName").focus();
+        var table = $('#myTable').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+
+        var errorMessages = {
+            notEmpty: "*Required",
+            validWholeNumber: "*Invalid Number",
+            validEmail: "*Invalid Email Id",
+            isValidEmailID_After_atrate: "*Invalid Email Id",
+            validateWebsite: "Invalid website name",
+            noContainSpecialCharacters: "*Special characters not allowed"
+        };
+        var objValidationParameter = {
+            ErrorMessages: errorMessages,
+            EnableOnChangeValidation: true,
+            ShowErrorLabel: true,
+            AddErrorClass: true
+        };
+        cv_initializeValidator(objValidationParameter);
+
+        @if (ViewBag.varietyInfo != null)
+              {
+                  var variety = ViewBag.varietyInfo[0];
+                  <text>
+        $("#btnsave").html('Update');
+        $("[name=varityName]").val('@variety.varietyName');
+        $("[name=varityDescp]").val('@variety.Description');
+
+         @if (@variety.Active == 1)
+         {
+             <text>$("#chkActive").prop("checked", true);</text>
+         }
+         else
+         {
+             <text>$("#chkActive").prop("checked", false);</text>
+         }
+        </text>
+              }
+
+    });
+
+
+</script>
+<script>
+    $('input').keypress(function (e) {
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+</script>

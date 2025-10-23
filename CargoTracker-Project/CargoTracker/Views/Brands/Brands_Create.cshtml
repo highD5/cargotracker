@@ -1,0 +1,146 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Brands";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<section id="title-section">
+    Brand
+    <div class="right-buttons">
+        <button class="btn btn-outline-dark" title="Cancel" onclick="location.href='@Url.Action("Brands_View", "Brands")'"> Cancel</button>
+        <button class="btn btn-primary saveButton" title="Save" defaultenter="click" id="btnsave" ng-click="SaveBrand(@ViewBag.brandId)"> Save</button>
+    </div>
+</section>
+<section id="main-section">
+   <form id="brandform" cv>
+
+       <div class="container-fluid">
+           <div class="card">
+               <div class="card-body">
+                   <div class="row">
+                       <div class="col-md-2 col-sm-6 col-12">
+                           <div class="form-group">
+                               <label for="label" class="control-label required">Variety</label>
+                               <select class="form-control  chzn-select" name="varityType" id="varityType" cv-validations="notEmpty" cv-chosen="true">
+                                   <option selected="" value="">Select</option>
+                                   @foreach (var type in ViewBag.VarityType)
+                                   {
+                                       <option value="@type.varietyId">@type.varietyName</option>
+                                   }
+                               </select>
+                           </div>
+                       </div>
+                       <div class="col-md-4 col-sm-6 col-12">
+                           <div class="form-group">
+                               <label for="label" class="control-label required">Brand</label>
+                               <input type="text" name="BrandName" maxlength="20" id="BrandName" class="form-control" cv-validations="notEmpty|minRange(3)|limitRange(20)"
+                                      cv-errormessage='"minRange": "*Must contain 3 to 20 characters","limitRange":"Maximum character limit is 20"'>
+                           </div>
+                       </div>
+
+                       <div class="col-md-12 col-sm-6 col-12">
+                           <div class="form-group">
+                               <label for="label" class="control-label">Description</label>
+                               <input type="text" name="BrandDecp" maxlength="50" id="BrandDecp" class="form-control" cv-validations="minRange(0)|limitRange(50)"
+                                      cv-errormessage='"minRange": "*Must contain 3 to 50 characters","limitRange":"Maximum character limit is 50"'>
+                           </div>
+                       </div>
+
+
+                       <div class="col-md-12 col-12">
+                           <label class="switch-active">
+                               <input type="checkbox" class="switch-input" checked="checked" id="chkactive" name="chkactive">
+                               <span class="switch-label" data-on="Active" data-off="Inactive"></span>
+                               <span class="switch-handle switch2"></span>
+                           </label>
+                       </div>
+                   </div>
+               </div>
+           </div>
+
+       </div>
+   </form>
+
+  
+    <!--/row-->
+
+</section>
+<script type="text/javascript" src="~/Contents/Script/AngularController/Brand/CreateBrand.js"></script>
+<script type="text/javascript">
+$(function() {
+    $(".chzn-select").chosen({
+        width: "100%",
+        search_contains: true
+  });
+});
+</script>
+<script>
+    $(document).ready(function () {
+        $("#BrandName").focus();
+        //$('select[name^="varityType"]').eq(2).focus();
+        var table = $('#myTable').DataTable({
+            /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+            'select': {
+                'style': 'multi'
+            },
+            'order': [[1, 'asc']],
+            "bPaginate": true,
+            "bLengthChange": false,
+            "bFilter": true,
+            "bInfo": true,
+            "bAutoWidth": false
+        });
+
+        var errorMessages = {
+            notEmpty: "*Required",
+            validWholeNumber: "*Invalid Number",
+            validEmail: "*Invalid Email Id",
+            isValidEmailID_After_atrate: "*Invalid Email Id",
+            validateWebsite: "Invalid website name",
+            noContainSpecialCharacters:"*No Special characters allowed"
+        };
+        var objValidationParameter = {
+            ErrorMessages: errorMessages,
+            EnableOnChangeValidation: true,
+            ShowErrorLabel: true,
+            AddErrorClass: true
+        };
+        cv_initializeValidator(objValidationParameter);
+
+        @if(ViewBag.BrandInfo != null)
+              {
+                  var brand = ViewBag.BrandInfo[0];
+                <text>
+        $("#btnsave").html('Update');
+        $("[name=BrandName]").val('@brand.BrandName');
+        $("[name=BrandDecp]").val('@brand.Description');
+
+        $("[name=varityType]").chosen().val('@brand.VarietyId');
+        $("[name=varityType]").trigger("chosen:updated");
+
+
+
+
+        @if (@brand.Active == 1)
+         {
+             <text>$("#chkactive").prop("checked", true);</text>
+         }
+         else
+         {
+             <text>$("#chkactive").prop("checked", false);</text>
+         }
+
+        </text>
+
+            }
+    });
+</script>
+
+<script>
+    $('input').keypress(function (e) {
+        if (this.value.length == 0 && e.which == 48) {
+            return false;
+        }
+    });
+</script>

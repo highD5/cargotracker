@@ -1,0 +1,268 @@
+﻿
+@{
+    ViewBag.Title = "Cargo Tracker - Dashboard";
+    Layout = "~/Views/Shared/_AdminMasterLayout.cshtml";
+}
+
+<section id="main-section">
+    <div class="container-fluid">
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover invoice-table text-center">
+                <thead>
+                    <tr>
+                        <th class="text-left">Shipper</th>
+                        <th class="text-left">Brand</th>
+                        <th class="text-left">Trucks Arrived</th>
+                        <th class="text-left">Trucks Unloaded</th>
+                        <th class="text-left">Pending To Unload</th>
+                        <th class="text-left">Qty. Arrived (MTS)</th>
+                        <th class="text-left">Qty Pending (MTS)</th>
+                        @*<th width="5%">Status</th>*@
+                        <th class="text-left">Container Status</th>
+                    </tr>
+                </thead>
+                <tbody class="upper">
+                  
+                        @{
+                            if (ViewBag.AdminContainerInfo != null)
+                            {
+                                foreach (var item in ViewBag.AdminContainerInfo)
+                                {
+                                    var arrived = @item.NoOfTrucks_Arrived;
+                                    var unloaded = @item.TruckUnloaded;
+                                    var pending = arrived - unloaded;
+
+                                <tr>
+                                    <td class="text-left">@item.ShipperName</td>
+                                    <td class="text-left">@item.BrandName</td>
+                                    <td class="text-center">@item.NoOfTrucks_Arrived</td>
+                                    <td class="text-center">@item.TruckUnloaded</td>
+                                    <td class="text-center">@pending</td>
+                                    <td class="text-center">@item.QtyArrived</td>
+                                    <td class="text-center">@item.QtyPending</td>
+
+                                    @*<td>
+                                            <a href="/Dashboard/Admin_container_status?id=@item.BrandId" title="click for Container Status">
+                                                <img src="~/Contents/images/container-icon.png" width="30px">
+                                            </a>
+                                        </td>*@
+                                    <td>
+                                        <a href="/Dashboard/Admin_container_status?id=@item.BrandId&shipperid=@item.ShipperId" title="click for truck details">
+                                            <img src="~/Contents/images/container-icon.png" width="30px">
+                                        </a>
+                                    </td>
+                                </tr>
+                                }
+                            }
+                        }
+                        @*<td>INV1</td>
+                            <td>27</td>
+                            <td>32</td>
+                            <td>5</td>
+                            <td></td>
+                            <td></td>
+                            <td>Open</td>
+                            <td>
+                                <a href="/Dashboard/Admin_container_status" title="click for Container Status">
+                                    <img src="~/Contents/images/container-icon.png" width="30px">
+                                </a>
+                            </td>*@
+
+                       
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!--/row-->
+
+    </section>
+    <section id="title-section">
+        Truck Status
+        <div class="right-buttons">
+            @if (Session["User_Type"] == "Customer")
+            {
+                <button class="default-icon btn-primary" title="Create Shipper" onclick="location.href = '/Dashboard/Customer_Index'"> Back</button>
+                <button class="btn-primary default-icon" id="btnExport" title="Export to Excel" onclick="exportExcel();"> <i class="far fa-file-excel"></i> Export to Excel</button>
+            }
+            else
+            {
+                <button class="default-icon btn-primary" title="Create Shipper" onclick="location.href = '/Dashboard/Admin_Index'"> Back</button>
+                <button class="btn-primary default-icon" id="btnExport" title="Export to Excel" onclick="exportExcel();"> <i class="far fa-file-excel"></i> Export to Excel</button>
+            }
+
+        </div>
+    </section>
+
+    <div class="col-sm-12">
+        <table id="MyTable" class="table table-striped table-bordered table-hover shipper-table dataTable no-footer" role="grid" aria-describedby="myTable_info">
+            <thead>
+                <tr role="row">
+                    <th width="8%">Date</th>
+                    @*<th width="20%">Shipper</th>*@
+                    <th width="10%">Brand</th>
+                    <th width="10%">Supplier</th>
+                    <th width="10%">Unloading Location</th>
+                    <th width="10%">Supplier Invoice No.</th>
+                    <th width="10%">Origin</th>
+                    <th width="5%">Bag Size(kgs)</th>
+                    <th width="5%">No. of Bags</th>
+                    <th width="10%">Driver Mobile No.</th>
+                    <th width="10%">Vehicle No.</th>
+                    <th width="5%">Vehicle Photo</th>
+
+                </tr>
+            </thead>
+            <tbody class="upper popup">
+                
+                    @{
+                        if (ViewBag.TruckStatus != null)
+                        {
+                            foreach (var item in ViewBag.TruckStatus)
+                            {
+
+                            <tr>
+                                <td class="text-center">@item.createDate.ToString("dd-MMM-yyyy")</td>
+                                @*<td class="text-center">@item.ShipperName</td>*@
+                                <td class="text-center">@item.BrandName</td>
+                                <td class="text-center">@item.Supplier</td>
+                                <td class="text-center">@item.Unloadinglocation</td>
+                                <td class="text-center">@item.SupplierInvoiceNo</td>
+                                <td class="text-center">@item.OriginName</td>
+                                <td class="text-center">@item.BagSize</td>
+                                <td class="text-center">@item.BagsCount</td>
+                                <td class="text-center">@item.DriverPhoneNo</td>
+                                <td class="text-center">@item.VehicleNo</td>
+                                <td class="image-td" arrivalId="@item.CargoarrivalId">
+                                    <img src="~/Contents/images/truck-icon.png" alt="" data-attribute="" />
+                                </td>
+                            </tr>
+                            }
+                        }
+                    }
+
+                    @*<tr role="row" class="odd">
+                            <td>SUDU3915582</td>
+                            <td class="sorting_1">200</td>
+                            <td>25863</td>
+                            <td>65423</td>
+                            <td>30-Aug-2020</td>
+                            <td><img src="images/graph-temp2.png" width="50px"></td>
+                            <td><img src="images/graph-temp2.png" width="50px"></td>
+
+                        </tr>*@
+                </tbody>
+            </table>
+        <div class="show1">
+            <div class="overlay"></div>
+            <div class="img-show">
+                <span>X</span>
+                <img src="">
+            </div>
+        </div>
+        </div>
+
+
+
+        <script>
+            $(document).ready(function () {
+
+                var table = $('#MyTable').DataTable({
+                    /*'ajax': 'https://api.myjson.com/bins/1us28',*/
+
+                    'select': {
+                        'style': 'multi'
+                    },
+                    'order': [[1, 'asc']],
+                    "bPaginate": true,
+                    "bLengthChange": true,
+                    "bFilter": true,
+                    "bInfo": true,
+                    "bAutoWidth": false
+                });
+
+                $('.image-td').click(function () {
+                    debugger;
+
+                    var id = $(this).attr('arrivalId');
+                    var element = $(this)
+                    $.ajax({
+                        method: 'Post',
+                        url: '/Arrival/GetVechileToShow',
+                        data: { ArrivalId: id },
+                    }).then(function (data) {
+                        debugger;
+                        if (data.src != '') {
+                            element.find("img").attr("data-attribute", data.src);
+                            $(".show1").show();
+                            $(".img-show img").attr("src", data.src);
+                            //$("#imgVech").attr("src", data.src);
+                            $("span, .overlay").click(function () {
+                                $(".show1").hide();
+                            });
+
+                        }
+                        else {
+                            element.find("img").attr("src", "~/Contents/images/truck-icon.png");
+                            // element.attr("href", "~/Contents/images/truck-icon.png");
+                        }
+                        $('.image-link').parent().parent().css('backgroundColor', '#fff');
+                        element.parent().parent().css('backgroundColor', '#bce0f838');
+
+                    });
+                });
+               
+            });
+
+        </script>
+
+        <script>
+
+
+    angular.module("Lms", []).controller("Ctrl", function ($scope, $http, $compile) {
+    });
+
+    function exportExcel() {
+        debugger;
+        var BrandId = document.getElementById("BrandId").value;
+        var ShipperId = document.getElementById("ShipperId").value;
+        var ShipperId;
+        $("#btnExport").attr('disabled', true);
+        $("#btnExport").html('Processing...');
+        var filter = $("#MyTable_filter input.form-control.form-control-sm").val() + "&BrandId=" + BrandId + "&ShipperId=" + ShipperId;
+        var button = event.target, previousText = button.innerHTML;
+        var queryString = "filter=" + filter;
+        var rowElement = button.closest("tr");
+        $.ajax({
+            method: 'Post',
+            async: false,
+            url: '/Dashboard/ExportToExcel_TruckDetails',
+            data: queryString,
+        }).then(function (data) {
+            debugger;
+            if (data != "") {
+                downloadfile(data);
+                $("#btnExport").attr('disabled', false);
+                $("#btnExport").html('Export to Excel');
+            }
+            else {
+                $("#btnExport").attr('disabled', false);
+                $("#btnExport").html('Export to Excel');
+            }
+        });
+
+    }
+
+
+    function downloadfile(url) {
+        debugger;
+        var a = document.createElement("a");
+        a.href = url;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+        </script>
+
+        <input type="hidden" id="BrandId" value="@ViewBag.BrandId" />
+        <input type="hidden" id="ShipperId" value="@ViewBag.ShipperId" />
